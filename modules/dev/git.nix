@@ -1,28 +1,41 @@
 {
-  flake.modules.homeManager.base = {
-    programs.gh = {
-      enable = true;
-      gitCredentialHelper.enable = true;
-      settings = {
-        git_protocol = "https";
-        editor = "nvim";
-        aliases.co = "pr checkout";
+  flake.modules.homeManager.base =
+    { config, pkgs, ... }:
+    {
+      age.secrets.git-signing-key = {
+        file = ../../secrets/git-signing-key.age;
+        path = "${config.home.homeDirectory}/.ssh/git-signing-key";
+      };
+
+      programs.git = {
+        enable = true;
+        signing = {
+          format = "ssh";
+          key = config.age.secrets.git-signing-key.path;
+          signByDefault = true;
+        };
+        settings = {
+          user = {
+            name = "Rico Schouten";
+            email = "ricoschouten@gmail.com";
+          };
+          init.defaultBranch = "main";
+          gpg.ssh.allowedSignersFile = "${pkgs.writeText "allowed-signers" "ricoschouten@gmail.com ${builtins.readFile ../../secrets/git-signing-key.pub}"}";
+        };
+      };
+
+      programs.gh = {
+        enable = true;
+        gitCredentialHelper.enable = true;
+        settings = {
+          git_protocol = "https";
+          editor = "nvim";
+          aliases.co = "pr checkout";
+        };
       };
     };
-  };
 
   flake.modules.homeManager.nixos = {
-    programs.git = {
-      enable = true;
-      settings = {
-        user = {
-          name = "Rico Schouten";
-          email = "ricoschouten@gmail.com";
-        };
-        init.defaultBranch = "main";
-      };
-    };
-
     programs.lazygit = {
       enable = true;
       enableBashIntegration = true;
