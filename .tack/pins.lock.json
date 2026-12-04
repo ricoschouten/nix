@@ -5,9 +5,12 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
     "nix-darwin": "github:nix-darwin/nix-darwin/master",
+    "nix-minecraft": "github:Infinidoge/nix-minecraft",
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nvf": "github:NotAShelf/nvf",
+    "packwiz-installer": "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.8/packwiz-installer.jar",
+    "packwiz-installer-bootstrap": "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar",
     "tack": "github:manic-systems/tack",
     "tuios": "github:Gaurav-Gosain/tuios"
   },
@@ -56,6 +59,15 @@
     "lastModified": 1793418699,
     "public": true
   },
+  "nix-minecraft": {
+    "type": "github",
+    "owner": "Infinidoge",
+    "repo": "nix-minecraft",
+    "rev": "34576a9cc91841787babbc11b2a6693461467d7e",
+    "narHash": "sha256-DcjxS5MffIXSFH4GoxEDfDCgFj+yAs8+DEy3Nk5wULI=",
+    "lastModified": 1795766112,
+    "public": true
+  },
   "nixos-wsl": {
     "type": "github",
     "owner": "nix-community",
@@ -82,6 +94,18 @@
     "narHash": "sha256-iZtLZ2bh2F1dvxiYYQNhXZTy7c2Lw9DpkD+Laq/pcog=",
     "lastModified": 1794941510,
     "public": true
+  },
+  "packwiz-installer": {
+    "type": "fixed",
+    "url": "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.8/packwiz-installer.jar",
+    "sha256": "sha256-+sFi4ODZoMQGsZ8xOGZRir3a0oQWXjmRTGlzcXO/gPc=",
+    "unpack": "file"
+  },
+  "packwiz-installer-bootstrap": {
+    "type": "fixed",
+    "url": "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar",
+    "sha256": "sha256-qPuyTcYEJ46X9GiOgtPZGjGLmO/AjV2/y8vKtkQ9EWw=",
+    "unpack": "file"
   },
   "tack": {
     "type": "github",

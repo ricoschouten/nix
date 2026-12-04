@@ -1,0 +1,8 @@
+name = "mcxboxbroadcast"
+filename = "MCXboxBroadcastExtension.jar"
+side = "server"
+
+[download]
+url = "https://github.com/MCXboxBroadcast/Broadcaster/releases/download/165/MCXboxBroadcastExtension.jar"
+hash-format = "sha256"
+hash = "f8e55766c525221f6c412a58c085ff9842df22dc73acad8ed51486e976abb788"

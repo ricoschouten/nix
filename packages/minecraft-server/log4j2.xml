@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="xboxTag">%style{%replace{%replace{%msg}{(?s)^(?!\[mcxboxbroadcast\]).*}{}}{(?s)^.+}{Xbox }}{bright_cyan}</Property>
+    <Property name="message">%replace{%replace{%replace{%replace{%replace{%replace{%msg}{^\[mcxboxbroadcast\] (\[Primary Session\] )?}{}}{^Starting MCXboxBroadcast Extension build (\d+) .*for Bedrock (\S+) .*}{Broadcaster build $1 for Bedrock $2}}{^Successfully authenticated as (\S+) \(\d+\) with (\d+)/\d+ friends}{Signed in as $1 · $2 friends}}{^Creation of Xbox LIVE session was successful!}{Listed in the friends tab, console players can join}}{^Relayed bedrock client (\S+) \(\d+\) to target server\.}{$1 is joining from the friends tab}}{^Starting minecraft server}{Starting Minecraft server}</Property>
+  </Properties>
+  <Appenders>
+    <Console name="SysOut" target="SYSTEM_OUT">
+      <Filters>
+        <RegexFilter regex="(?s)\**|Loading Geyser version .*|Registered \d+ custom .*|Saving chunks for level .*|Extension \w+ loads class .* from an external source.*|Distant Horizons: G1 Garbage collector detected.*|Loading properties|Default game type: .*|Generating keypair|Preparing level &quot;.*&quot;|Took \d+ms to boot Floodgate|Loading extensions\.\.\.|Enabled extension .*|Loaded \d+ extension\(s\)|Starting remote control listener|Error loading class: com/simibubi/create/.*|Player \S+ standing on air - force-sending blocks below|\[mcxboxbroadcast\] \[Primary Session\] (Starting SessionManager|Creating Xbox LIVE session|NetherNet signaling started on ID).*" onMatch="DENY" onMismatch="NEUTRAL"/>
+      </Filters>
+      <PatternLayout pattern="%style{%d{HH:mm:ss}}{bright_black} %highlight{%-5level}{FATAL=bright_red bold, ERROR=bright_red, WARN=yellow, INFO=green, DEBUG=cyan, TRACE=bright_black} ${xboxTag}${message}%n"/>
+    </Console>
+    <RollingRandomAccessFile name="File" fileName="logs/latest.log" filePattern="logs/%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level] (%c): %msg%n"/>
+      <Policies>
+        <TimeBasedTriggeringPolicy/>
+        <OnStartupTriggeringPolicy/>
+      </Policies>
+      <DefaultRolloverStrategy max="1000"/>
+    </RollingRandomAccessFile>
+  </Appenders>
+  <Loggers>
+    <Logger name="net.minecraft" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut"/>
+    </Logger>
+    <Logger name="net.minecraft.server.LoggedPrintStream" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut" level="warn"/>
+    </Logger>
+    <Logger name="net.minecraft.server.level.progress" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut" level="warn"/>
+    </Logger>
+    <Logger name="net.minecraft.advancements" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut" level="warn"/>
+    </Logger>
+    <Logger name="oshi" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut" level="error"/>
+    </Logger>
+    <Logger name="net.minecraft.server.rcon" level="warn" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut"/>
+    </Logger>
+    <Logger name="geyser" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut"/>
+    </Logger>
+    <Logger name="floodgate" level="info" additivity="false">
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut"/>
+    </Logger>
+    <Root level="info">
+      <Filters>
+        <MarkerFilter marker="NETWORK_PACKETS" onMatch="DENY" onMismatch="NEUTRAL"/>
+      </Filters>
+      <AppenderRef ref="File"/>
+      <AppenderRef ref="SysOut" level="warn"/>
+    </Root>
+  </Loggers>
+</Configuration>
