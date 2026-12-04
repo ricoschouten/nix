@@ -1,0 +1,52 @@
+name: hantverk
+
+on:
+  push:
+    branches: [main]
+    tags: ["hantverk-v*"]
+    paths:
+      - packages/minecraft-server/**
+      - .tack/**
+      - .github/workflows/hantverk.yml
+  pull_request:
+    paths:
+      - packages/minecraft-server/**
+      - .tack/**
+      - .github/workflows/hantverk.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Check index is up to date
+        working-directory: packages/minecraft-server/pack
+        run: |
+          nix develop -c packwiz refresh
+          git diff --exit-code || { echo "::error::Run 'packwiz refresh' and commit the result"; exit 1; }
+
+      - name: Build test server
+        run: nix build .#minecraft-server --no-link
+
+      - name: Export .mrpack
+        working-directory: packages/minecraft-server/pack
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          nix develop -c packwiz modrinth export -o "$GITHUB_WORKSPACE/dist/hantverk.mrpack"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hantverk-mrpack
+          path: dist/*.mrpack
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/hantverk-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.mrpack --generate-notes

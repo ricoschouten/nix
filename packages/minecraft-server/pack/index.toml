@@ -1,0 +1,105 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/Geyser-Fabric/config.yml"
+hash = "d6634336a826fa25ba10dfe2285a50f8387ce0667470e687c2bfe36982910f58"
+
+[[files]]
+file = "config/Geyser-Fabric/extensions/mcxboxbroadcast.pw.toml"
+hash = "c439ab362f8f88c154035c8305cb56aa0feea1ca1635eb7975f58b82c0d236fb"
+metafile = true
+
+[[files]]
+file = "mods/c2me-fabric.pw.toml"
+hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "14547eb6c0001ea7845955fecf7c0093c2a66ce838fb3e532096ebb28114d912"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "8cfd619edd7190fdd7f048bc7815193699d0583857f988e421b8e7816167ad25"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "84d6a2b87db74408c8fd2fd15792bad981ffbab43e1ee96b79aabded2604141c"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "de2e449e1257069f5b9570c66c52e30767b498c5722971a9f75a057794114d03"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "d8561ff9c3bd2eeb7bb8121241f126c33725734719dcb4973bedeb97750260f8"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
+metafile = true
+
+[[files]]
+file = "mods/floodgate.pw.toml"
+hash = "8f2df04d5d7caa0af5ef817bd9b0aa7614dc9aa5c120805728931ebbc7807bc3"
+metafile = true
+
+[[files]]
+file = "mods/geyser.pw.toml"
+hash = "3141935d7272909e641532edffe4821f203bc9040fa933e9f8ad4738a484e3d7"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "a7f6a1543f41198911a8b1e5e059fa0c8003365ebd6c2314e2dfa0806aff300a"
+metafile = true
+
+[[files]]
+file = "mods/krypton.pw.toml"
+hash = "4d8432eed6984a86acf6c9f056755b3f9082eb8fcb5b3f37e96498e7871e40c9"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "bae28aaf888e212a4310264a51e585aa252051fcc2467c309670c7786b923ee5"
+metafile = true
+
+[[files]]
+file = "mods/moreculling.pw.toml"
+hash = "b02c935ed3d808fb6bc3a89acb8ebe261ed175b86b2542d88d8b2c19240fc2f8"
+metafile = true
+
+[[files]]
+file = "mods/polymer.pw.toml"
+hash = "3d332588c1ef0c4ae460d815dee42526f1ebe3d4f7a6fa01b5f3012f3442efd7"
+metafile = true
+
+[[files]]
+file = "mods/scalablelux.pw.toml"
+hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "e53b2668fbdd2a496edf4074a5d28baf2995d319209b3bc306ff7e8adb9d1072"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "9b0969e4afbc18124775c008361dc1cfb9a17e49098d93d067b6342a4a54427c"
+metafile = true
+
+[[files]]
+file = "mods/universal-graves.pw.toml"
+hash = "0b8dfdec9a2625121cdce419d34605e35689ba704cb4d75ada5cbfeeb77c6b4d"
+metafile = true
+
+[[files]]
+file = "mods/worldedit.pw.toml"
+hash = "7a5c3bfa2b6572c8e2d859e77798fdad5c69bdc027e4040d4f98f53e812875a5"
+metafile = true

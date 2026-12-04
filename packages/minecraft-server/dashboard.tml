@@ -1,0 +1,60 @@
+<tml version="1" title="hantverk">
+  <state>{"running": false, "status": "stopped", "status_role": "mute", "online": 0, "max": 20, "mspt": "–", "tps": "–", "memory": "–", "uptime": "–", "players": [], "history": {"players": [0], "mspt": [0]}, "events": [], "output": "", "confirm_stop": false, "command": ""}</state>
+  <col pad="1" gap="1">
+    <row gap="2">
+      <stat label="Server" value="{state.status}" role="{state.status_role}"/>
+      <stat label="Players" value="{state.online}/{state.max}"/>
+      <stat label="Tick" value="{state.mspt}"/>
+      <stat label="TPS" value="{state.tps}"/>
+      <stat label="Memory" value="{state.memory}"/>
+      <stat label="Uptime" value="{state.uptime}"/>
+    </row>
+    <tabs>
+      <tab id="players" title="Players">
+        <col gap="1">
+          <table rows="state.players" h="8">
+            <column field="name" title="Player"/>
+            <column field="edition" title="Edition"/>
+          </table>
+          <row gap="2">
+            <sparkline title="Players" values="state.history.players" role="series1" h="3" w="fill"/>
+            <sparkline title="Tick ms" values="state.history.mspt" role="series2" h="3" w="fill"/>
+          </row>
+        </col>
+      </tab>
+      <tab id="events" title="Events">
+        <table rows="state.events" h="fill">
+          <column field="time" title="Time"/>
+          <column field="kind" title="Kind"/>
+          <column field="text" title="Event"/>
+        </table>
+      </tab>
+      <tab id="commands" title="Commands">
+        <col gap="1">
+          <row gap="2">
+            <button key="s" kind="primary" if="{state.running}" on-press="emit('command', 'save-all')">Save world</button>
+            <button key="l" if="{state.running}" on-press="emit('command', 'list uuids')">List players</button>
+            <button key="x" kind="danger" if="{state.running}" on-press="set('state.confirm_stop', true)">Stop server</button>
+            <button key="r" kind="primary" if="{!state.running}" on-press="emit('start', true)">Start server</button>
+          </row>
+          <form if="{state.running}" on-submit="emit('command', form.command)">
+            <row gap="1">
+              <input name="command" label="Command" placeholder="say hello, whitelist add name, ..." w="fill"/>
+              <button submit="true" key="enter">Run</button>
+            </row>
+          </form>
+          <text wrap="word" role="dim">{state.output}</text>
+        </col>
+      </tab>
+    </tabs>
+    <modal open="{state.confirm_stop}" title="Stop the server?">
+      <col gap="1" pad="1">
+        <text>Players are disconnected and the world is saved.</text>
+        <row gap="2">
+          <button key="y" kind="danger" on-press="emit('command', 'stop')">Stop</button>
+          <button key="n" on-press="set('state.confirm_stop', false)">Cancel</button>
+        </row>
+      </col>
+    </modal>
+  </col>
+</tml>

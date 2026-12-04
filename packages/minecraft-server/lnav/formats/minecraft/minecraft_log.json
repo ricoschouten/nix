@@ -1,0 +1,34 @@
+{
+  "$schema": "https://lnav.org/schemas/format-v1.schema.json",
+  "minecraft_log": {
+    "title": "Minecraft server log",
+    "description": "logs/latest.log as written by the minecraft-server package",
+    "regex": {
+      "std": {
+        "pattern": "^\\[(?<timestamp>\\d{2}:\\d{2}:\\d{2})\\] \\[(?<thread>.*?)/(?<level>TRACE|DEBUG|INFO|WARN|ERROR|FATAL)\\] \\((?<logger>[^)]*)\\): (?<body>.*)$"
+      }
+    },
+    "timestamp-format": ["%H:%M:%S"],
+    "level-field": "level",
+    "level": {
+      "fatal": "FATAL",
+      "error": "ERROR",
+      "warning": "WARN",
+      "info": "INFO",
+      "debug": "DEBUG",
+      "trace": "TRACE"
+    },
+    "value": {
+      "thread": { "kind": "string", "identifier": true },
+      "logger": { "kind": "string", "identifier": true }
+    },
+    "sample": [
+      {
+        "line": "[23:14:23] [Server thread/INFO] (net.minecraft.server.dedicated.DedicatedServer): Starting minecraft server version 26.3"
+      },
+      {
+        "line": "[23:16:22] [Server thread/WARN] (net.minecraft.server.MinecraftServer): Can't keep up! Is the server overloaded? Running 4762ms or 95 ticks behind"
+      }
+    ]
+  }
+}

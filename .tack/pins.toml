@@ -35,3 +35,17 @@ url = "gh:Gaurav-Gosain/tuios"
 [inputs.editor.nvf]
 url = "gh:NotAShelf/nvf"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nix-minecraft]
+url = "gh:Infinidoge/nix-minecraft"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.packwiz-installer]
+url = "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.8/packwiz-installer.jar"
+type = "fixed"
+unpack = "file"
+
+[inputs.packwiz-installer-bootstrap]
+url = "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
+type = "fixed"
+unpack = "file"
