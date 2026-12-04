@@ -1,5 +1,5 @@
 flake=/etc/nixos
-host=@host@
+host=${NIXOS_HOST:-$(uname -n)}
 
 usage() {
   cat <<EOF2
@@ -10,7 +10,8 @@ Usage: nixos <command> [args]
   boot               Rebuild and make it the boot default without activating
   build              Build only, then show what would change
   diff               Same as build
-  update [input...]  Update flake inputs (all, or the ones named), then show what would change
+  update [pin...]    Update tack pins (all, or the pins/groups named), then show what would change
+  look [pin...]      Show upstream drift of tack pins without updating
   rollback           Switch back to the previous generation
   generations        List system generations
   clean [age]        Delete generations older than age (default 7d) and collect garbage
@@ -38,8 +39,11 @@ case "$cmd" in
     build_and_diff
     ;;
   update)
-    nix flake update --flake "$flake" "$@"
+    (cd "$flake" && tack update "$@")
     build_and_diff
+    ;;
+  look)
+    (cd "$flake" && tack look "$@")
     ;;
   rollback)
     sudo nixos-rebuild switch --rollback

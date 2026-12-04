@@ -1,0 +1,37 @@
+[shorturls]
+gh = "github:{path}"
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+follows = { nixpkgs-lib = "nixpkgs" }
+
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
+[inputs.system.tack]
+url = "gh:manic-systems/tack"
+
+[inputs.system.home-manager]
+url = "gh:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.system.nix-darwin]
+url = "gh:nix-darwin/nix-darwin/master"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hosts.nixos-wsl]
+url = "gh:nix-community/NixOS-WSL/main"
+
+[inputs.shell.agenix]
+url = "gh:ryantm/agenix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tui.tuios]
+url = "gh:Gaurav-Gosain/tuios"
+
+[inputs.editor.nvf]
+url = "gh:NotAShelf/nvf"
+follows = { nixpkgs = "nixpkgs" }
