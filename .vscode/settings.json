@@ -1,0 +1,36 @@
+{
+  "nix.enableLanguageServer": true,
+  "nix.serverPath": "nixd",
+  "nix.formatterPath": "nixfmt",
+  "nix.serverSettings": {
+    "nixd": {
+      "formatting": {
+        "command": [
+          "nixfmt"
+        ]
+      },
+      "nixpkgs": {
+        "expr": "(builtins.getFlake \"/home/nixos/repos/ricoschouten/nix\").nixosConfigurations.wsl.pkgs"
+      },
+      "options": {
+        "nixos": {
+          "expr": "(builtins.getFlake \"/home/nixos/repos/ricoschouten/nix\").nixosConfigurations.wsl.options"
+        },
+        "home-manager": {
+          "expr": "(builtins.getFlake \"/home/nixos/repos/ricoschouten/nix\").nixosConfigurations.wsl.options.home-manager.users.type.getSubOptions []"
+        },
+        "nix-darwin": {
+          "expr": "(builtins.getFlake \"/home/nixos/repos/ricoschouten/nix\").darwinConfigurations.mba.options"
+        },
+        "flake-parts": {
+          "expr": "(builtins.getFlake \"/home/nixos/repos/ricoschouten/nix\").debug.options"
+        }
+      }
+    }
+  },
+  "[nix]": {
+    "editor.defaultFormatter": "jnoortheen.nix-ide",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  }
+}

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.wsl =
+  flake.modules.nixos.base =
     { pkgs, ... }:
     {
       programs.neovim = {

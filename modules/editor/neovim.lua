@@ -129,9 +129,9 @@ vim.lsp.config("nixd", {
     nixd = {
       formatting = { command = { "nixfmt" } },
       options = {
-        nixos = { expr = '(builtins.getFlake "/etc/nixos").nixosConfigurations.wsl.options' },
+        nixos = { expr = '(builtins.getFlake "/home/nixos/repos/ricoschouten/nix").nixosConfigurations.wsl.options' },
         home_manager = {
-          expr = '(builtins.getFlake "/etc/nixos").nixosConfigurations.wsl.options.home-manager.users.type.getSubOptions []',
+          expr = '(builtins.getFlake "/home/nixos/repos/ricoschouten/nix").nixosConfigurations.wsl.options.home-manager.users.type.getSubOptions []',
         },
       },
     },

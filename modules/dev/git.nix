@@ -1,4 +1,16 @@
 {
+  flake.modules.homeManager.base = {
+    programs.gh = {
+      enable = true;
+      gitCredentialHelper.enable = true;
+      settings = {
+        git_protocol = "https";
+        editor = "nvim";
+        aliases.co = "pr checkout";
+      };
+    };
+  };
+
   flake.modules.homeManager.nixos = {
     programs.git = {
       enable = true;
@@ -8,15 +20,6 @@
           email = "ricoschouten@gmail.com";
         };
         init.defaultBranch = "main";
-      };
-    };
-
-    programs.gh = {
-      enable = true;
-      gitCredentialHelper.enable = true;
-      settings = {
-        git_protocol = "https";
-        editor = "nvim";
       };
     };
 

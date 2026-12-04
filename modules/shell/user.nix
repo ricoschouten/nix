@@ -1,11 +1,6 @@
-{ inputs, config, ... }:
 {
-  flake.modules.nixos.wsl = {
-    imports = [ inputs.home-manager.nixosModules.home-manager ];
-
-    home-manager.useGlobalPkgs = true;
-    home-manager.useUserPackages = true;
-    home-manager.users.nixos.imports = [ config.flake.modules.homeManager.nixos ];
+  flake.modules.homeManager.base = {
+    home.stateVersion = "26.05";
   };
 
   flake.modules.homeManager.nixos = {
@@ -17,7 +12,9 @@
       enter_accept = true;
       sync.records = true;
     };
+  };
 
-    home.stateVersion = "26.05";
+  flake.modules.homeManager.darwin = {
+    programs.zsh.enable = true;
   };
 }
