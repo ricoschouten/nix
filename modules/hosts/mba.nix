@@ -25,4 +25,10 @@ in
       modules.darwin.mba
     ];
   };
+
+  perSystem =
+    { pkgs, ... }:
+    {
+      checks.mba = builtins.seq config.flake.darwinConfigurations.mba.system.drvPath pkgs.emptyFile;
+    };
 }
