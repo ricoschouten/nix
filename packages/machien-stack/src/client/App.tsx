@@ -84,7 +84,11 @@ export function App() {
         >
           <Loading fallback={<div class="count muted">…</div>}>
             <section aria-busy={isPending(() => counter.count) ? "true" : "false"}>
-              <h2>{isPending(() => counter.count) ? `Loading ${latest(name)}…` : counter.name}</h2>
+              <h2>
+                <Show when={isPending(() => counter.count)} fallback={counter.name}>
+                  Loading {latest(name)}…
+                </Show>
+              </h2>
               <div class="count">{counter.count}</div>
               <ol>
                 <For
@@ -96,7 +100,9 @@ export function App() {
                     <li aria-busy={entry().seq < 0 ? "true" : "false"}>
                       <span>+{entry().by}</span>
                       <span class="muted">
-                        {entry().seq < 0 ? "saving…" : time.format(entry().at)}
+                        <Show when={entry().seq < 0} fallback={time.format(entry().at)}>
+                          saving…
+                        </Show>
                       </span>
                     </li>
                   )}
