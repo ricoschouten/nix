@@ -75,7 +75,7 @@ any skill or plugin default.
 
 - `main`: the hosts (tack pins, wsl, mba, nixd, flake checks), commit signing, minecraft-server, the README
   and these rules.
-- `machien-stack`: celld and the machien-stack Worker app; next to work on. See its `HANDOFF.md`.
+- `machien-stack`: celld and the machien-stack Worker app; next to work on.
 - `ladybird`: Ladybird on wsl through nix-ld; WIP.
 - `mail`: `.local` names (Caddy, Avahi, quick tunnels) with Stalwart and Bulwark; WIP.
 
