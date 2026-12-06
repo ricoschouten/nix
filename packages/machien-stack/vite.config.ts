@@ -7,6 +7,9 @@ export default defineConfig({
   plugins: [solid()],
   build: { outDir: "dist/client" },
   server: { proxy: { "/api": worker } },
-  lint: { ignorePatterns: ["dist/**", ".celld/**"] },
+  lint: {
+    ignorePatterns: ["dist/**", ".celld/**"],
+    options: { typeAware: true, typeCheck: true },
+  },
   fmt: { semi: false, ignorePatterns: ["dist/**", ".celld/**", "bun.lock"] },
 })

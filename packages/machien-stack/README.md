@@ -1,23 +1,22 @@
 # machien-stack
 
 A Worker project for [celld](https://github.com/denoland/celld): an [Effect](https://effect.website) API and
-Effect Cluster, with a Solid 2 client written in [TSRX](https://tsrx.dev) and built by
-[Vite+](https://viteplus.dev) on [Bun](https://bun.com).
+Effect Cluster, with a Solid 2 client built by [Vite+](https://viteplus.dev) on [Bun](https://bun.com).
 
 The example app is a set of named counters. Each counter is one Effect Cluster entity, which on celld is
 one Durable Object, and it keeps its history in that object's SQLite database.
 
 ## Stack
 
-| Layer                             | Package                                                     | Version |
-| --------------------------------- | ----------------------------------------------------------- | ------- |
-| Runtime                           | celld (`packages/celld`, pinned with tack)                  | 0.6.3   |
-| Server                            | `effect` (`effect/http-api`, `effect/cluster`)              | 4.2.0   |
-| Cluster on Durable Objects        | `@effect/platform-cloudflare`                               | 4.2.0   |
-| UI                                | `solid-js`, `@solidjs/web`                                  | 2.0.5   |
-| Components                        | TSRX (`.tsrx`), compiled by `@solidjs/vite-plugin`          | 3.0.1   |
-| Toolchain                         | `vite-plus` (`vp`: dev, build, lint, fmt, tsrs type checks) | 1.9.0   |
-| Package manager and build runtime | Bun, from nixpkgs                                           | 1.4.4   |
+| Layer                             | Package                                                | Version |
+| --------------------------------- | ------------------------------------------------------ | ------- |
+| Runtime                           | celld (`packages/celld`, pinned with tack)             | 0.6.3   |
+| Server                            | `effect` (`effect/http-api`, `effect/cluster`)         | 4.2.0   |
+| Cluster on Durable Objects        | `@effect/platform-cloudflare`                          | 4.2.0   |
+| UI                                | `solid-js`, `@solidjs/web`                             | 2.0.5   |
+| JSX compiler                      | `@solidjs/vite-plugin`                                 | 3.0.1   |
+| Toolchain                         | `vite-plus` (`vp`: dev, build, lint, fmt, type checks) | 1.9.0   |
+| Package manager and build runtime | Bun, from nixpkgs                                      | 1.4.4   |
 
 `wrangler.json` is the one configuration; celld reads it directly.
 
@@ -28,7 +27,7 @@ one Durable Object, and it keeps its history in that object's SQLite database.
 | `wrangler.json`   | The Worker: entry, static assets, and the four Durable Object classes of Effect Cluster |
 | `src/shared/`     | The `HttpApi` definition and schemas, used by both the Worker and the browser           |
 | `src/worker/`     | The Worker entry, the API handlers and the `Counter` entity                             |
-| `src/client/`     | The Solid app: `App.tsrx`, the typed API client, and the entry                          |
+| `src/client/`     | The Solid app: `App.tsx`, its styles, the typed API client, and the entry               |
 | `scripts/dist.ts` | Bundles the Worker with esbuild into `dist/`, beside the built client                   |
 | `package.nix`     | Builds `dist/`: `nix build .#machien-stack`                                             |
 
@@ -41,16 +40,13 @@ From this directory, with `celld` on `PATH` (it is on `wsl`) and Bun (`nix shell
 ```sh
 bun install
 bun run dev      # celld on :8787 (API) and Vite+ on :5173 (UI, proxies /api)
-bun run check    # vp check (format, lint) and tsrs type checks, .tsrx included
+bun run check    # vp check: format, lint and type checks
 bun run build    # dist/: client, bundled Worker, and a wrangler.json for it
 bun run start    # build, then serve dist/ with celld on :8787
 ```
 
 Open http://localhost:5173 while developing. `/api/docs` is the OpenAPI UI, `/api/openapi.json` the spec.
 celld keeps local state in `.celld/` beside the project, which git ignores.
-
-Type checks run `tsrs --runExternalCode` with `@tsrx/content-mapper`, so `.tsrx` files are checked too.
-`vp check` cannot pass that flag to its own checker, so `tsrs` runs after it.
 
 ## After changing dependencies
 

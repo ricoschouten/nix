@@ -21,7 +21,7 @@ let
   };
 
   hashes = {
-    x86_64-linux = "sha256-pKeOu7nYjNaMt3vtPeMy0v1h0c7LT9aDVGRYzzdjmqY=";
+    x86_64-linux = "sha256-nHSJrQY4z+4rckh4GodytDLCO8r2gLm1cFGWKvdKS7Q=";
   };
 
   node_modules = stdenvNoCC.mkDerivation {

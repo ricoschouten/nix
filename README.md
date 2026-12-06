@@ -31,7 +31,7 @@ Every folder in `packages/` becomes `pkgs.<name>` and `nix build .#<name>`.
 | `nixos-cli` | The `nixos` command, below |
 | `minecraft-server` | The hantverk Fabric server, its packwiz pack, and a dashboard, RCON console and log viewer for it; see [its README](packages/minecraft-server/pack/README.md) |
 | `celld` | Release binary of [celld](https://github.com/denoland/celld), pinned with tack (with esbuild on `PATH`) and an example Worker project |
-| `machien-stack` | An Effect and Solid (TSRX) Worker project for celld, built with Vite+ on Bun; see [its README](packages/machien-stack/README.md) |
+| `machien-stack` | An Effect and Solid Worker project for celld, built with Vite+ on Bun; see [its README](packages/machien-stack/README.md) |
 
 ## Location
 
