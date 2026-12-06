@@ -9,28 +9,28 @@ one Durable Object, and it keeps its history in that object's SQLite database.
 
 ## Stack
 
-| Layer | Package | Version |
-| --- | --- | --- |
-| Runtime | celld (`packages/celld`, pinned with tack) | 0.6.3 |
-| Server | `effect` (`effect/http-api`, `effect/cluster`) | 4.2.0 |
-| Cluster on Durable Objects | `@effect/platform-cloudflare` | 4.2.0 |
-| UI | `solid-js`, `@solidjs/web` | 2.0.5 |
-| Components | TSRX (`.tsrx`), compiled by `@solidjs/vite-plugin` | 3.0.1 |
-| Toolchain | `vite-plus` (`vp`: dev, build, lint, fmt, tsrs type checks) | 1.9.0 |
-| Package manager and build runtime | Bun, from nixpkgs | 1.4.4 |
+| Layer                             | Package                                                     | Version |
+| --------------------------------- | ----------------------------------------------------------- | ------- |
+| Runtime                           | celld (`packages/celld`, pinned with tack)                  | 0.6.3   |
+| Server                            | `effect` (`effect/http-api`, `effect/cluster`)              | 4.2.0   |
+| Cluster on Durable Objects        | `@effect/platform-cloudflare`                               | 4.2.0   |
+| UI                                | `solid-js`, `@solidjs/web`                                  | 2.0.5   |
+| Components                        | TSRX (`.tsrx`), compiled by `@solidjs/vite-plugin`          | 3.0.1   |
+| Toolchain                         | `vite-plus` (`vp`: dev, build, lint, fmt, tsrs type checks) | 1.9.0   |
+| Package manager and build runtime | Bun, from nixpkgs                                           | 1.4.4   |
 
 `wrangler.json` is the one configuration; celld reads it directly.
 
 ## Layout
 
-| Path | Holds |
-| --- | --- |
-| `wrangler.json` | The Worker: entry, static assets, and the four Durable Object classes of Effect Cluster |
-| `src/shared/` | The `HttpApi` definition and schemas, used by both the Worker and the browser |
-| `src/worker/` | The Worker entry, the API handlers and the `Counter` entity |
-| `src/client/` | The Solid app: `App.tsrx`, the typed API client, and the entry |
-| `scripts/dist.ts` | Bundles the Worker with esbuild into `dist/`, beside the built client |
-| `package.nix` | Builds `dist/`: `nix build .#machien-stack` |
+| Path              | Holds                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `wrangler.json`   | The Worker: entry, static assets, and the four Durable Object classes of Effect Cluster |
+| `src/shared/`     | The `HttpApi` definition and schemas, used by both the Worker and the browser           |
+| `src/worker/`     | The Worker entry, the API handlers and the `Counter` entity                             |
+| `src/client/`     | The Solid app: `App.tsrx`, the typed API client, and the entry                          |
+| `scripts/dist.ts` | Bundles the Worker with esbuild into `dist/`, beside the built client                   |
+| `package.nix`     | Builds `dist/`: `nix build .#machien-stack`                                             |
 
 The service is `modules/services/machien-stack.nix`: on `wsl` it runs at `http://localhost:8483`.
 

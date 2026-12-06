@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { HttpApi, HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
+import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, OpenApi } from "effect/http-api"
 import { Counter, CounterName, Step } from "./Counter.ts"
 
 export class Health extends Schema.Class<Health>("Health")({
@@ -29,4 +29,5 @@ export class Api extends HttpApi.make("machien-stack")
   .add(SystemApi)
   .add(CountersApi)
   .prefix("/api")
+  .middleware(HttpApiMiddleware.ProblemDetails)
   .annotateMerge(OpenApi.annotations({ title: "machien-stack" })) {}

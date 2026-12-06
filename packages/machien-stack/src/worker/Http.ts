@@ -1,5 +1,5 @@
 import { Effect, Layer } from "effect"
-import { HttpApiBuilder, HttpApiScalar } from "effect/http-api"
+import { HttpApiBuilder, HttpApiError, HttpApiMiddleware, HttpApiScalar } from "effect/http-api"
 import { Api, Health } from "../shared/Api.ts"
 import { CounterEntity } from "./CounterEntity.ts"
 
@@ -9,15 +9,24 @@ const SystemHandlers = HttpApiBuilder.group(Api, "system", (handlers) =>
   ),
 )
 
+const internal = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  effect.pipe(
+    Effect.catchCause((cause) =>
+      Effect.logError("counter request failed", cause).pipe(
+        Effect.andThen(Effect.fail(new HttpApiError.InternalServerErrorProblem())),
+      ),
+    ),
+  )
+
 const CountersHandlers = HttpApiBuilder.group(
   Api,
   "counters",
   Effect.fn(function* (handlers) {
     const counters = yield* CounterEntity.client
     return handlers
-      .handle("get", ({ params }) => counters(params.name).Get().pipe(Effect.orDie))
+      .handle("get", ({ params }) => internal(counters(params.name).Get()))
       .handle("increment", ({ params, payload }) =>
-        counters(params.name).Increment({ by: payload.by }).pipe(Effect.orDie),
+        internal(counters(params.name).Increment({ by: payload.by })),
       )
   }),
 )
@@ -25,4 +34,7 @@ const CountersHandlers = HttpApiBuilder.group(
 export const HttpLive = Layer.mergeAll(
   HttpApiBuilder.layer(Api, { openapiPath: "/api/openapi.json" }),
   HttpApiScalar.layer(Api, { path: "/api/docs" }),
-).pipe(Layer.provide([SystemHandlers, CountersHandlers]))
+).pipe(
+  Layer.provide([SystemHandlers, CountersHandlers]),
+  Layer.provide(HttpApiMiddleware.layerProblemDetails({ includeDetails: true })),
+)

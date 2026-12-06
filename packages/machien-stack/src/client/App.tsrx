@@ -67,8 +67,12 @@ export function App() @{
           name="name"
           aria-label="Counter name"
           value={name()}
+          required
           pattern="[a-z0-9][a-z0-9\-]{0,62}"
-          onChange={(event) => setName(event.currentTarget.value)}
+          title="1 to 63 lowercase letters, digits and dashes, starting with a letter or digit"
+          onChange={(event) => {
+            if (event.currentTarget.checkValidity()) setName(event.currentTarget.value)
+          }}
         />
         <input
           name="step"
