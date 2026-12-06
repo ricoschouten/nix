@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "dendritic-nix": {
+      "commit": "fc57518efde0f5d8f7f42102c5cd7653a46fd919",
+      "computedHash": "197e1df28b8ebd88b807a8c7c319d32932e9440fd005f66fe3877584192dee1d",
+      "installMode": "copy",
+      "skillPath": "modules/agentic/skills/dendritic-nix/SKILL.md",
+      "source": "sebnow/configs",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
