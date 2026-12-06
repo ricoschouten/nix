@@ -14,7 +14,7 @@ System and home configuration for my machines, as one flake built with
 | --- | --- |
 | `flake.nix` | Entry point: loads the pins from `.tack` and every module under `modules/` |
 | `.tack/` | `pins.toml` (what to pin), `pins.lock.json` (locked revisions and hashes), `default.nix` (fetcher) |
-| `modules/` | flake-parts modules, one topic per folder: `dev`, `editor`, `hosts`, `shell`, `system`, `tui` |
+| `modules/` | flake-parts modules, one topic per folder: `apps`, `dev`, `editor`, `hosts`, `shell`, `system`, `tui` |
 | `modules/hosts/` | One file per host, combining the shared `base` modules with host settings |
 | `modules/packages.nix` | Overlay that adds every package in `packages/` to `pkgs` and to the flake's `packages` |
 | `packages/<name>/` | A package: `package.nix` plus everything it owns (scripts, data) |
