@@ -40,6 +40,8 @@ in
     modules = [
       modules.nixos.base
       modules.nixos.wsl
+      modules.nixos.local-names
+      modules.nixos.mail
     ];
   };
 }
