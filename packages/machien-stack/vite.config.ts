@@ -1,0 +1,12 @@
+import solid from "@solidjs/vite-plugin"
+import { defineConfig } from "vite-plus"
+
+const worker = process.env.MACHIEN_STACK_WORKER ?? "http://localhost:8787"
+
+export default defineConfig({
+  plugins: [solid()],
+  build: { outDir: "dist/client" },
+  server: { proxy: { "/api": worker } },
+  lint: { ignorePatterns: ["dist/**", ".celld/**"] },
+  fmt: { semi: false, ignorePatterns: ["dist/**", ".celld/**", "bun.lock"] },
+})

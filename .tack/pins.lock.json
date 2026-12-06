@@ -1,6 +1,9 @@
 {
   "$declared": {
     "agenix": "github:ryantm/agenix",
+    "celld-aarch64-darwin": "https://github.com/denoland/celld/releases/download/{tag}/celld-aarch64-apple-darwin.gz",
+    "celld-aarch64-linux": "https://github.com/denoland/celld/releases/download/{tag}/celld-aarch64-unknown-linux-gnu.gz",
+    "celld-x86_64-linux": "https://github.com/denoland/celld/releases/download/{tag}/celld-x86_64-unknown-linux-gnu.gz",
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
@@ -22,6 +25,30 @@
     "narHash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=",
     "lastModified": 1792507013,
     "public": true
+  },
+  "celld-aarch64-darwin": {
+    "type": "fixed",
+    "url": "https://github.com/denoland/celld/releases/download/v0.6.3/celld-aarch64-apple-darwin.gz",
+    "sha256": "sha256-Lfawg2k0XbjB+aXtzzkyzsqm+zX0ZYV1ptsX3yjCI3E=",
+    "unpack": "file",
+    "tag": "v0.6.3",
+    "version": "0.6.3"
+  },
+  "celld-aarch64-linux": {
+    "type": "fixed",
+    "url": "https://github.com/denoland/celld/releases/download/v0.6.3/celld-aarch64-unknown-linux-gnu.gz",
+    "sha256": "sha256-bWF8358EnkPKak43xMzl2ONTlcjoazccmE0yun2AO/U=",
+    "unpack": "file",
+    "tag": "v0.6.3",
+    "version": "0.6.3"
+  },
+  "celld-x86_64-linux": {
+    "type": "fixed",
+    "url": "https://github.com/denoland/celld/releases/download/v0.6.3/celld-x86_64-unknown-linux-gnu.gz",
+    "sha256": "sha256-UISgg0cs8DZVGn6sY/ok0iu5pWMjxRf2MgVyTBJ4MEc=",
+    "unpack": "file",
+    "tag": "v0.6.3",
+    "version": "0.6.3"
   },
   "flake-parts": {
     "type": "github",

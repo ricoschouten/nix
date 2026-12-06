@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["@cloudflare/workers-types", "vite-plus/client"]
+  },
+  "tsrx": {
+    "compiler": "@tsrx/solid",
+    "platform": "web"
+  },
+  "include": ["src", "vite.config.ts"],
+  "contentMappers": [
+    {
+      "package": "@tsrx/content-mapper",
+      "extensions": [".tsrx"]
+    }
+  ]
+}

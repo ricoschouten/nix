@@ -49,3 +49,21 @@ unpack = "file"
 url = "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
 type = "fixed"
 unpack = "file"
+
+[inputs.celld-x86_64-linux]
+url = "https://github.com/denoland/celld/releases/download/{tag}/celld-x86_64-unknown-linux-gnu.gz"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+
+[inputs.celld-aarch64-linux]
+url = "https://github.com/denoland/celld/releases/download/{tag}/celld-aarch64-unknown-linux-gnu.gz"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
+
+[inputs.celld-aarch64-darwin]
+url = "https://github.com/denoland/celld/releases/download/{tag}/celld-aarch64-apple-darwin.gz"
+type = "fixed"
+unpack = "file"
+tag = "v{version}"
