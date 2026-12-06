@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [solid()],
   build: { outDir: "dist/client" },
   server: { proxy: { "/api": worker } },
+  optimizeDeps: { exclude: ["@ui-sdk/core"] },
+  test: { environment: "jsdom" },
   lint: {
     ignorePatterns: ["dist/**", ".celld/**"],
     options: { typeAware: true, typeCheck: true },

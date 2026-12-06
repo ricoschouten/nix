@@ -1,3 +1,24 @@
+import { Button } from "@ui-sdk/solid/button"
+import { Field, FieldError, FieldLabel } from "@ui-sdk/solid/field"
+import { Input } from "@ui-sdk/solid/input"
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+  NumberInputScrubArea,
+} from "@ui-sdk/solid/number-input"
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTime,
+  TimelineTitle,
+} from "@ui-sdk/solid/timeline"
+import { ToastRegion, toast } from "@ui-sdk/solid/toast"
+import { Schema } from "effect"
 import {
   action,
   createMemo,
@@ -10,15 +31,16 @@ import {
   latest,
   Loading,
   onCleanup,
-  onFlush,
   refresh,
   Reveal,
   Show,
 } from "solid-js"
-import { HISTORY, Increment } from "../shared/Counter.ts"
+import { CounterName, HISTORY, Increment } from "../shared/Counter.ts"
 import { getCounter, health, increment } from "./api.ts"
 
 const time = new Intl.DateTimeFormat(undefined, { timeStyle: "medium" })
+
+const isCounterName = Schema.is(CounterName)
 
 const abortable = <A,>(run: (signal: AbortSignal) => Promise<A>) => {
   const controller = new AbortController()
@@ -29,10 +51,12 @@ const abortable = <A,>(run: (signal: AbortSignal) => Promise<A>) => {
 export function App() {
   const [name, setName] = createSignal("machien")
   const [nameDraft, setNameDraft] = createSignal("machien")
-  const [stepDraft, setStepDraft] = createSignal("1")
-  const step = createMemo(() => Math.min(Math.max(Math.trunc(Number(stepDraft())) || 1, 1), 1000))
+  const [step, setStep] = createSignal(1)
   const [saving, setSaving] = createOptimistic(false)
-  const [failure, setFailure] = createSignal<string>()
+
+  const open = (value: string) => {
+    if (isCounterName(value)) setName(value)
+  }
 
   const runtime = createMemo(async () => (await abortable(health)).runtime)
   const [counter, setCounter] = createOptimisticStore(
@@ -60,10 +84,7 @@ export function App() {
         <Errored
           fallback={(error, reset) => (
             <p class="muted error">
-              API unreachable: {String(error())}{" "}
-              <button type="button" onClick={() => reset()}>
-                Retry
-              </button>
+              API unreachable: {String(error())} <Button onClick={() => reset()}>Retry</Button>
             </p>
           )}
         >
@@ -75,10 +96,7 @@ export function App() {
         <Errored
           fallback={(error, reset) => (
             <p class="error">
-              {String(error())}{" "}
-              <button type="button" onClick={() => reset()}>
-                Retry
-              </button>
+              {String(error())} <Button onClick={() => reset()}>Retry</Button>
             </p>
           )}
         >
@@ -90,24 +108,27 @@ export function App() {
                 </Show>
               </h2>
               <div class="count">{counter.count}</div>
-              <ol>
-                <For
-                  each={counter.history}
-                  keyed={(entry) => entry.seq}
-                  fallback={<li class="muted">No increments yet</li>}
-                >
-                  {(entry) => (
-                    <li aria-busy={entry().seq < 0 ? "true" : "false"}>
-                      <span>+{entry().by}</span>
-                      <span class="muted">
-                        <Show when={entry().seq < 0} fallback={time.format(entry().at)}>
-                          saving…
-                        </Show>
-                      </span>
-                    </li>
-                  )}
-                </For>
-              </ol>
+              <Show
+                when={counter.history.length > 0}
+                fallback={<p class="muted">No increments yet</p>}
+              >
+                <Timeline aria-label="Increments">
+                  <For each={counter.history} keyed={(entry) => entry.seq}>
+                    {(entry) => (
+                      <TimelineItem aria-busy={entry().seq < 0 ? "true" : "false"}>
+                        <TimelineMarker />
+                        <TimelineConnector />
+                        <TimelineTitle>+{entry().by}</TimelineTitle>
+                        <TimelineTime datetime={new Date(entry().at).toISOString()}>
+                          <Show when={entry().seq < 0} fallback={time.format(entry().at)}>
+                            saving…
+                          </Show>
+                        </TimelineTime>
+                      </TimelineItem>
+                    )}
+                  </For>
+                </Timeline>
+              </Show>
             </section>
           </Loading>
         </Errored>
@@ -116,38 +137,60 @@ export function App() {
       <form
         onSubmit={(event) => {
           event.preventDefault()
-          onFlush(() => setFailure(undefined))
-          bump(name(), step()).catch((error) => setFailure(String(error)))
+          const target = name()
+          bump(target, step()).catch((error) =>
+            toast.error(`Couldn't add to ${target}`, { description: String(error) }),
+          )
         }}
       >
-        <input
-          name="name"
-          aria-label="Counter name"
-          value={nameDraft()}
-          required
-          pattern="[a-z0-9][a-z0-9\-]{0,62}"
-          title="1 to 63 lowercase letters, digits and dashes, starting with a letter or digit"
-          onInput={(event) => setNameDraft(event.currentTarget.value)}
-          onChange={(event) => {
-            if (event.currentTarget.checkValidity()) setName(nameDraft())
-          }}
-        />
-        <input
-          name="step"
-          type="number"
-          aria-label="Step"
-          min="1"
-          max="1000"
-          value={stepDraft()}
-          onInput={(event) => setStepDraft(event.currentTarget.value)}
-        />
-        <button type="submit">+{step()}</button>
-        <Show when={saving()}>
-          <span class="muted">Saving…</span>
-        </Show>
+        <Field name="name">
+          <FieldLabel>Counter</FieldLabel>
+          <Input
+            value={nameDraft()}
+            required
+            pattern="[a-z0-9][a-z0-9\-]{0,62}"
+            onValueChange={(value, details) => {
+              setNameDraft(value)
+              if (details.source === "agent") open(value)
+            }}
+            onChange={(event) => open(event.currentTarget.value)}
+          />
+          <FieldError match="patternMismatch">
+            1 to 63 lowercase letters, digits and dashes, starting with a letter or digit.
+          </FieldError>
+          <FieldError match="valueMissing">Name a counter.</FieldError>
+        </Field>
+        <Field name="step">
+          <NumberInput
+            defaultValue={1}
+            min={1}
+            max={1000}
+            required
+            onValueChange={(value) => {
+              if (value !== null) setStep(value)
+            }}
+          >
+            <NumberInputScrubArea pixelsPerStep={4}>
+              <FieldLabel>Step</FieldLabel>
+            </NumberInputScrubArea>
+            <NumberInputGroup>
+              <NumberInputDecrement aria-label="Decrease step" />
+              <NumberInputControl />
+              <NumberInputIncrement aria-label="Increase step" />
+            </NumberInputGroup>
+          </NumberInput>
+        </Field>
+        <div class="actions">
+          <Button type="submit" data-variant="solid">
+            Add {step()}
+          </Button>
+          <Show when={saving()}>
+            <span class="muted">Saving…</span>
+          </Show>
+        </div>
       </form>
 
-      <Show when={failure()}>{(message) => <p class="error">{message()}</p>}</Show>
+      <ToastRegion />
     </main>
   )
 }

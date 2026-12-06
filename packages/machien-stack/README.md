@@ -8,28 +8,29 @@ one Durable Object, and it keeps its history in that object's SQLite database.
 
 ## Stack
 
-| Layer                             | Package                                                | Version |
-| --------------------------------- | ------------------------------------------------------ | ------- |
-| Runtime                           | celld (`packages/celld`, pinned with tack)             | 0.6.3   |
-| Server                            | `effect` (`effect/http-api`, `effect/cluster`)         | 4.2.0   |
-| Cluster on Durable Objects        | `@effect/platform-cloudflare`                          | 4.2.0   |
-| UI                                | `solid-js`, `@solidjs/web`                             | 2.0.5   |
-| JSX compiler                      | `@solidjs/vite-plugin`                                 | 3.0.1   |
-| Toolchain                         | `vite-plus` (`vp`: dev, build, lint, fmt, type checks) | 1.9.0   |
-| Package manager and build runtime | Bun, from nixpkgs                                      | 1.4.4   |
+| Layer                             | Package                                                | Version       |
+| --------------------------------- | ------------------------------------------------------ | ------------- |
+| Runtime                           | celld (`packages/celld`, pinned with tack)             | 0.6.3         |
+| Server                            | `effect` (`effect/http-api`, `effect/cluster`)         | 4.2.0         |
+| Cluster on Durable Objects        | `@effect/platform-cloudflare`                          | 4.2.0         |
+| UI                                | `solid-js`, `@solidjs/web`                             | 2.0.5         |
+| Components                        | `@ui-sdk/solid`, `@ui-sdk/core` (beta)                 | 0.1.0-beta.24 |
+| JSX compiler                      | `@solidjs/vite-plugin`                                 | 3.0.1         |
+| Toolchain                         | `vite-plus` (`vp`: dev, build, lint, fmt, type checks) | 1.9.0         |
+| Package manager and build runtime | Bun, from nixpkgs                                      | 1.4.4         |
 
 `wrangler.json` is the one configuration; celld reads it directly.
 
 ## Layout
 
-| Path              | Holds                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `wrangler.json`   | The Worker: entry, static assets, and the four Durable Object classes of Effect Cluster |
-| `src/shared/`     | The `HttpApi` definition and schemas, used by both the Worker and the browser           |
-| `src/worker/`     | The Worker entry, the API handlers and the `Counter` entity                             |
-| `src/client/`     | The Solid app: `App.tsx`, its styles, the typed API client, and the entry               |
-| `scripts/dist.ts` | Bundles the Worker with esbuild into `dist/`, beside the built client                   |
-| `package.nix`     | Builds `dist/`: `nix build .#machien-stack`                                             |
+| Path              | Holds                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `wrangler.json`   | The Worker: entry, static assets, and the four Durable Object classes of Effect Cluster                 |
+| `src/shared/`     | The `HttpApi` definition and schemas, used by both the Worker and the browser                           |
+| `src/worker/`     | The Worker entry, the API handlers and the `Counter` entity                                             |
+| `src/client/`     | The Solid app: `App.tsx` and its test, its styles, the agent bridge, the typed API client and the entry |
+| `scripts/dist.ts` | Bundles the Worker with esbuild into `dist/`, beside the built client                                   |
+| `package.nix`     | Builds `dist/`: `nix build .#machien-stack`                                                             |
 
 The service is `modules/services/machien-stack.nix`: on `wsl` it runs at `http://localhost:8483`.
 
@@ -41,6 +42,7 @@ From this directory, with `celld` on `PATH` (it is on `wsl`) and Bun (`nix shell
 bun install
 bun run dev      # celld on :8787 (API) and Vite+ on :5173 (UI, proxies /api)
 bun run check    # vp check: format, lint and type checks
+bun run test     # vp test: the app in jsdom, driven by a UI SDK agent
 bun run build    # dist/: client, bundled Worker, and a wrangler.json for it
 bun run start    # build, then serve dist/ with celld on :8787
 ```
