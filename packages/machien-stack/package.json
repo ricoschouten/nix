@@ -1,0 +1,28 @@
+{
+  "name": "machien-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mkdir -p dist/client && (celld dev --port 8787 . & vp dev)",
+    "build": "vp build && bun scripts/dist.ts",
+    "start": "bun run build && celld dev --port 8787 dist",
+    "check": "vp check && tsrs --runExternalCode --noEmit -p .",
+    "fmt": "vp fmt"
+  },
+  "dependencies": {
+    "@effect/platform-cloudflare": "4.2.0",
+    "@solidjs/web": "^2.0.5",
+    "effect": "4.2.0",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tsrx/content-mapper": "^0.1.6",
+    "@tsrx/solid": "^0.4.19",
+    "@types/bun": "^1.4.5",
+    "esbuild": "^0.28.2",
+    "vite-plus": "1.9.0"
+  }
+}

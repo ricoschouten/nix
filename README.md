@@ -14,7 +14,7 @@ System and home configuration for my machines, as one flake built with
 | --- | --- |
 | `flake.nix` | Entry point: loads the pins from `.tack` and every module under `modules/` |
 | `.tack/` | `pins.toml` (what to pin), `pins.lock.json` (locked revisions and hashes), `default.nix` (fetcher) |
-| `modules/` | flake-parts modules, one topic per folder: `dev`, `editor`, `hosts`, `shell`, `system`, `tui` |
+| `modules/` | flake-parts modules, one topic per folder: `dev`, `editor`, `hosts`, `services`, `shell`, `system`, `tui` |
 | `modules/hosts/` | One file per host, combining the shared `base` modules with host settings |
 | `modules/packages.nix` | Overlay that adds every package in `packages/` to `pkgs` and to the flake's `packages` |
 | `packages/<name>/` | A package: `package.nix` plus everything it owns (scripts, data) |
@@ -30,6 +30,8 @@ Every folder in `packages/` becomes `pkgs.<name>` and `nix build .#<name>`.
 | --- | --- |
 | `nixos-cli` | The `nixos` command, below |
 | `minecraft-server` | The hantverk Fabric server, its packwiz pack, and a dashboard, RCON console and log viewer for it; see [its README](packages/minecraft-server/pack/README.md) |
+| `celld` | Release binary of [celld](https://github.com/denoland/celld), pinned with tack (with esbuild on `PATH`) and an example Worker project |
+| `machien-stack` | An Effect and Solid (TSRX) Worker project for celld, built with Vite+ on Bun; see [its README](packages/machien-stack/README.md) |
 
 ## Location
 
@@ -55,11 +57,26 @@ On the Mac: `sudo darwin-rebuild switch --flake .#mba` from the repo.
 
 Format with `nix fmt`.
 
+## Services
+
+`wsl` runs these system services on loopback ports. With WSL's mirrored networking, Windows reaches
+them at the same `localhost` address.
+
+| Address | Service | Module |
+| --- | --- | --- |
+| `http://localhost:8482` | [celld](https://github.com/denoland/celld) running the guestbook Worker in `packages/celld/example` | `modules/services/celld.nix` |
+| `http://localhost:8483` | `packages/machien-stack` on celld | `modules/services/machien-stack.nix` |
+
+celld runs `celld dev` on a copy of the example in `/var/lib/celld/example`, with its state in
+`.celld/dev` there; a switch copies the project again and restarts it. To try a change before switching:
+`celld dev packages/celld/example` (state goes in the project's `.celld/`, which git ignores).
+machien-stack runs the same way from the built package, in `/var/lib/machien-stack/app`.
+
 ## Pins
 
 `.tack/pins.toml` lists every input. Groups (`system`, `hosts`, `shell`, `tui`, `editor`) can be updated
 together with `nixos update <group>`. Besides flakes, tack pins single files: the packwiz installer jars
-are `--fixed --unpack=file` pins, so they update and lock like everything else.
+and the celld release binaries are `--fixed --unpack=file` pins, so they update and lock like everything else.
 
 ```sh
 tack add <name> <url>             # add a pin, then use it as inputs.<name>
@@ -89,3 +106,5 @@ RULES=./agenix-rules.nix agenix -e <name>.age
 | `secrets/*.age`, `secrets/*.pub` | No | In the repo. |
 | `~/.ssh/git-signing-key` | No | Decrypted again at every activation. |
 | Minecraft server data | See [its README](packages/minecraft-server/pack/README.md#backups) | World and settings live outside the repo. |
+| `/var/lib/celld` | Optional | The example's durable state. |
+| `/var/lib/machien-stack` | Optional | The counters' durable state. |
