@@ -2,14 +2,12 @@ import { CloudflareCluster } from "@effect/platform-cloudflare"
 import { Effect } from "effect"
 import { Entity } from "effect/cluster"
 import { Rpc } from "effect/rpc"
-import { Counter, Increment, Step } from "../shared/Counter.ts"
+import { Counter, HISTORY, Increment, Step } from "../shared/Counter.ts"
 
 export const CounterEntity = Entity.make("Counter", [
   Rpc.make("Get", { success: Counter }),
   Rpc.make("Increment", { payload: { by: Step }, success: Counter }),
 ])
-
-const HISTORY = 20
 
 export const CounterEntityLayer = CounterEntity.toLayer(
   Effect.gen(function* () {
@@ -24,8 +22,8 @@ export const CounterEntityLayer = CounterEntity.toLayer(
     const read = Effect.gen(function* () {
       const [total] = yield* sql<{ readonly count: number }>`
         SELECT COALESCE(SUM(by), 0) AS count FROM increments`
-      const rows = yield* sql<{ readonly by: number; readonly at: number }>`
-        SELECT by, at FROM increments ORDER BY seq DESC LIMIT ${HISTORY}`
+      const rows = yield* sql<{ readonly seq: number; readonly by: number; readonly at: number }>`
+        SELECT seq, by, at FROM increments ORDER BY seq DESC LIMIT ${HISTORY}`
       return new Counter({
         name: address.entityId,
         count: total?.count ?? 0,
