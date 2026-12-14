@@ -80,6 +80,11 @@ hash = "3d332588c1ef0c4ae460d815dee42526f1ebe3d4f7a6fa01b5f3012f3442efd7"
 metafile = true
 
 [[files]]
+file = "mods/punchymoves.pw.toml"
+hash = "1fbf2ae877574d1f85de5cba504519a9db35536a076a1deeafc87c5d0b96299a"
+metafile = true
+
+[[files]]
 file = "mods/scalablelux.pw.toml"
 hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
 metafile = true
@@ -102,4 +107,9 @@ metafile = true
 [[files]]
 file = "mods/worldedit.pw.toml"
 hash = "7a5c3bfa2b6572c8e2d859e77798fdad5c69bdc027e4040d4f98f53e812875a5"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fluid-foolish.pw.toml"
+hash = "34310e2f6a23826bbfd594f157ba8dfa2d9b2baeb1c1e85bf1f959ad0f559b7b"
 metafile = true

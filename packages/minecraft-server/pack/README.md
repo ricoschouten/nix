@@ -5,7 +5,8 @@ Every mod is pinned by URL and hash, so a given commit always produces the same 
 
 ## Mods
 
-Performance first. Every mod is pinned in `mods/`.
+Performance first, then visuals that only the Java client sees. Every mod is pinned in `mods/`, resource packs in
+`resourcepacks/`.
 
 | Mod | Side | Purpose |
 |---|---|---|
@@ -14,6 +15,8 @@ Performance first. Every mod is pinned in `mods/`.
 | Entity Culling | client | Skips rendering hidden entities and block entities |
 | More Culling | client | Extra block and face culling |
 | Dynamic FPS | client | Lowers FPS when the game is unfocused or idle |
+| Punchy! Moves | client | Third-person animations, emotes and an adjustable third-person camera |
+| Fluid & Foolish | client (resource pack) | The animations Punchy! Moves plays; enable it under Options → Resource Packs |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |
 | Lithium | both | Game logic, AI, and tick optimizations |
 | C2ME | both | Parallel chunk generation, loading, and saving |
