@@ -1,0 +1,13 @@
+name = "Better Animations Collection"
+filename = "betteranimationscollection-v26.3.0-mc26.3.x+fabric.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/OoOVj3J3/versions/E801ZfV3/betteranimationscollection-v26.3.0-mc26.3.x%2Bfabric.jar"
+hash-format = "sha512"
+hash = "a3af01d1619bb0dc36038f9118035285d5f7d9529d05f0ce386bbbf542c08f719e89868b2620363b5466cdfe36d8a2dec10ac7ca842a67c02d773ac7c0956c4c"
+
+[update]
+[update.modrinth]
+mod-id = "OoOVj3J3"
+version = "E801ZfV3"

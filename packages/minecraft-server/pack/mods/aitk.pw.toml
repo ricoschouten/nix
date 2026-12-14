@@ -1,0 +1,13 @@
+name = "Arrow In The Knee"
+filename = "aitk-1.2.2-fabric+26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/A0W9tMly/versions/fl292C0i/aitk-1.2.2-fabric%2B26.3.jar"
+hash-format = "sha512"
+hash = "44409d0f636b2ebdea1d80e7208c0cde0c52722fce1edc2df38563e71c44a923ed553d813a813daaba450b96b43d0c85e579bf9182b0e8bea8dd15ec0189aaa9"
+
+[update]
+[update.modrinth]
+mod-id = "A0W9tMly"
+version = "fl292C0i"

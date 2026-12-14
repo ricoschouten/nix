@@ -1,0 +1,13 @@
+name = "Armor Trim Item Fix"
+filename = "ArmorTrimItemFix-fabric-26.3-2.1.6.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/kIhxG5zE/versions/VV0B4wzF/ArmorTrimItemFix-fabric-26.3-2.1.6.jar"
+hash-format = "sha512"
+hash = "e8b519b94acdebd618ee12589f9f4ddc097f83449e5335ade5967c89963d570a8ee671d37e6eb0e24b53d436dc8b82cbeb08e03e784c993c24ad203589368a42"
+
+[update]
+[update.modrinth]
+mod-id = "kIhxG5zE"
+version = "VV0B4wzF"

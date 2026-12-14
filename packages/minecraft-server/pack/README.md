@@ -25,6 +25,35 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Soft Imprints | client | Trails left in snow and other soft blocks |
 | FootprintParticle | client | Mobs and players leave footprints |
 | Fancy World Animations | client | Smooth doors, trapdoors, levers and buttons, and swinging lanterns |
+| Iris | client | Shader loader; does nothing until you pick a shader pack |
+| LambDynamicLights | client | Held torches and glowing items light the surroundings |
+| Sodium Shadowy Path Blocks | client | Vanilla smooth lighting on paths and other non-full blocks |
+| Continuity, Fusion | client | Connected textures, in the OptiFine and Fusion formats |
+| Entity Texture Features, Entity Model Features | client | Emissive, random and custom mob textures and models from resource packs |
+| Animatica Refabricated, CIT Resewn Continuation, OptiGUI, Polytone, Skyboxify | client | Animated textures, custom item textures, container screens, colours and skies from resource packs |
+| Armor Trim Item Fix | client | Trimmed armour shows its trim on the item icon |
+| BetterGrassify | client | Grass sides take the top texture |
+| Dense Flowers | client | Flower fields look denser |
+| Better Animations Collection | client | Subtle mob animations |
+| Countered's Smooth Steps | client | Smooths the camera on stairs and slabs |
+| Arrow In The Knee | client | Stuck arrows show on every mob |
+| Elytra Contrails | client | Wingtip trails when gliding |
+| Particle Rain | client | Rain, snow and sandstorms as particles |
+| Better Clouds, Smooth Skies | client | Volumetric clouds; smooth sky colours at long render distances |
+| Particular Reforged | client | Ambient effects: fireflies, waterfall spray, falling leaves, cold breath, cave dust |
+| Visuality, Particle Effects, Particle Tweaks | client | Extra hit and environment particles, a particle per status effect, particles that fade in and out |
+| Ripple, Windy, Better Smoke | client | Particles react to movement; wind gusts; reworked campfire smoke |
+| Explosive Enhancement | client | Better-looking explosions |
+| Enchanted Fishing Line, LeadPhysics | client | Fishing lines and leads bend and swing |
+| Tightfire | client | Fire sits flush against slabs and fences |
+| A Good Place | client | A short animation when placing blocks |
+| Chunks fade in | client | New chunks fade in |
+| EaseGUI, Smooth Swapping, Smooth Scrolling, Chat Animation, Immersive Hotbar | client | Animated screens, inventory moves, scrolling, chat and hotbar |
+| Fancy Toasts | client | Reworked advancement pop-ups |
+| Item Highlighter | client | Marks newly picked-up items |
+| Chat Heads | client | Player faces next to chat messages |
+| Mod Menu, Sodium Extra, Reese's Sodium Options | client | Settings screens for all of the above |
+| YACL, MidnightLib, Architectury, Puzzles Lib, Forge Config API Port, Fabric Language Kotlin, FrozenLib, BaguetteLib, Iceberg, Text Placeholder API | client | Libraries for the client mods |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |
 | Lithium | both | Game logic, AI, and tick optimizations |
 | C2ME | both | Parallel chunk generation, loading, and saving |

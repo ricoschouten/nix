@@ -1,0 +1,13 @@
+name = "CIT Resewn Continuation"
+filename = "citresewn-continuation-1.2.2-fork.14+26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/8auYYPlH/versions/iBhWTHTr/citresewn-continuation-1.2.2-fork.14%2B26.3.jar"
+hash-format = "sha512"
+hash = "f336f019218bee2a6482b392add1af36bb6e5c0f99433f4673f31af404eff5311d2a192360067fe526032cc38a88b99f345afc4765a7a69226533b558c5d915e"
+
+[update]
+[update.modrinth]
+mod-id = "8auYYPlH"
+version = "iBhWTHTr"

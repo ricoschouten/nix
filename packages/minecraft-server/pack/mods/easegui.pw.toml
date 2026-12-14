@@ -1,0 +1,13 @@
+name = "EaseGUI"
+filename = "easegui-fabric-1.0.0+26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/zS8uflwP/versions/Tsxi4hHV/easegui-fabric-1.0.0%2B26.3.jar"
+hash-format = "sha512"
+hash = "51761104739feca336424ba1181c45f31b05eb9b7002bce9cb3495a51a920e82f4ca21fdbd3b151b142bcd0a7bc9fcf9b5d0c0702a35de620c5fae7f8be5a87a"
+
+[update]
+[update.modrinth]
+mod-id = "zS8uflwP"
+version = "Tsxi4hHV"
