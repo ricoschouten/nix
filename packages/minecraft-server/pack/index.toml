@@ -10,6 +10,11 @@ hash = "c439ab362f8f88c154035c8305cb56aa0feea1ca1635eb7975f58b82c0d236fb"
 metafile = true
 
 [[files]]
+file = "mods/3dskinlayers.pw.toml"
+hash = "059937ac8fc830d100a45b0315c61b74d0ee1f10f210e61dd8af68be03a774c6"
+metafile = true
+
+[[files]]
 file = "mods/c2me-fabric.pw.toml"
 hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
 metafile = true
@@ -30,6 +35,11 @@ hash = "84d6a2b87db74408c8fd2fd15792bad981ffbab43e1ee96b79aabded2604141c"
 metafile = true
 
 [[files]]
+file = "mods/elytra-physics.pw.toml"
+hash = "0b2c3f06ae4e8ffcaf6715cee5a911dad4d839df0852f998dff2fc36802755ae"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "de2e449e1257069f5b9570c66c52e30767b498c5722971a9f75a057794114d03"
 metafile = true
@@ -47,6 +57,16 @@ metafile = true
 [[files]]
 file = "mods/floodgate.pw.toml"
 hash = "8f2df04d5d7caa0af5ef817bd9b0aa7614dc9aa5c120805728931ebbc7807bc3"
+metafile = true
+
+[[files]]
+file = "mods/footprintparticle.pw.toml"
+hash = "1408c1028cc8eac37e117b3e686865a6d1ecb5c9915492282b126efee0e50d92"
+metafile = true
+
+[[files]]
+file = "mods/fwa.pw.toml"
+hash = "099cb8d3b7dd23c783ac8a196cbc3e8d201115ac5956e079b3d3c897eea27d9a"
 metafile = true
 
 [[files]]
@@ -80,6 +100,11 @@ hash = "3d332588c1ef0c4ae460d815dee42526f1ebe3d4f7a6fa01b5f3012f3442efd7"
 metafile = true
 
 [[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "7eebd0c934822a6261197528ca9ca31e7c1b126e67a43f41cf7a3d5e0e9e984b"
+metafile = true
+
+[[files]]
 file = "mods/punchymoves.pw.toml"
 hash = "1fbf2ae877574d1f85de5cba504519a9db35536a076a1deeafc87c5d0b96299a"
 metafile = true
@@ -87,6 +112,11 @@ metafile = true
 [[files]]
 file = "mods/scalablelux.pw.toml"
 hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
+metafile = true
+
+[[files]]
+file = "mods/snow-imprints.pw.toml"
+hash = "5c188cd9f9c40166f10e985fd33334793340c16cc256d9a4c8d0e40b360fba90"
 metafile = true
 
 [[files]]
@@ -102,6 +132,16 @@ metafile = true
 [[files]]
 file = "mods/universal-graves.pw.toml"
 hash = "0b8dfdec9a2625121cdce419d34605e35689ba704cb4d75ada5cbfeeb77c6b4d"
+metafile = true
+
+[[files]]
+file = "mods/wakes.pw.toml"
+hash = "03ae9ef3b69a07ce1f40cb2cfcba63108005a2d0905883682e70bd18696dfffc"
+metafile = true
+
+[[files]]
+file = "mods/wavey-capes.pw.toml"
+hash = "95637027d29d45d1e3e3e1ceb231236d2cb1414c161b032bd09ca52e1b37c1c5"
 metafile = true
 
 [[files]]

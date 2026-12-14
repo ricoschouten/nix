@@ -17,6 +17,14 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Dynamic FPS | client | Lowers FPS when the game is unfocused or idle |
 | Punchy! Moves | client | Third-person animations, emotes and an adjustable third-person camera |
 | Fluid & Foolish | client (resource pack) | The animations Punchy! Moves plays; enable it under Options → Resource Packs |
+| Punchy! | client | First-person animations and visible hands with held items |
+| 3D Skin Layers | client | Renders the outer skin layer in 3D |
+| Wavey Capes | client | Capes move like cloth |
+| Elytra Physics | client | A worn elytra sways like a cape |
+| Wakes | client | Splashes and wakes when moving through water |
+| Soft Imprints | client | Trails left in snow and other soft blocks |
+| FootprintParticle | client | Mobs and players leave footprints |
+| Fancy World Animations | client | Smooth doors, trapdoors, levers and buttons, and swinging lanterns |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |
 | Lithium | both | Game logic, AI, and tick optimizations |
 | C2ME | both | Parallel chunk generation, loading, and saving |
