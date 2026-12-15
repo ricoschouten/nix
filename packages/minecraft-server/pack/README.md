@@ -52,6 +52,8 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Fancy Toasts | client | Reworked advancement pop-ups |
 | Item Highlighter | client | Marks newly picked-up items |
 | Chat Heads | client | Player faces next to chat messages |
+| Controlify | client | Controller support: every screen works with a gamepad, with vibration, gyro and an on-screen keyboard |
+| Splitscreen Support | client | F11 cycles the window through half- and quarter-screen positions, for running one instance per player side by side |
 | Mod Menu, Sodium Extra, Reese's Sodium Options | client | Settings screens for all of the above |
 | YACL, MidnightLib, Architectury, Puzzles Lib, Forge Config API Port, Fabric Language Kotlin, FrozenLib, BaguetteLib, Iceberg, Text Placeholder API | client | Libraries for the client mods |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |

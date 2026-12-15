@@ -100,6 +100,11 @@ hash = "aad07f6496bbf478116eaa0e82fa7fbdd022ca755b392029193e1090d76716b3"
 metafile = true
 
 [[files]]
+file = "mods/controlify.pw.toml"
+hash = "98ca532ae5caa9e9721f2662efe10b6ccce910591b9d7fc4a94429a1a286e199"
+metafile = true
+
+[[files]]
 file = "mods/countereds-smooth-steps.pw.toml"
 hash = "72a01169f1986629d51b3407ab7f81092c6d5b59db86c8f997a96b8f07cacab0"
 metafile = true
@@ -257,6 +262,11 @@ metafile = true
 [[files]]
 file = "mods/lithium.pw.toml"
 hash = "bae28aaf888e212a4310264a51e585aa252051fcc2467c309670c7786b923ee5"
+metafile = true
+
+[[files]]
+file = "mods/mc-splitscreen.pw.toml"
+hash = "cfc3b91e89d150d2114570795a99ffce26bd9271e898cfbdbb58791f6360c3e6"
 metafile = true
 
 [[files]]
