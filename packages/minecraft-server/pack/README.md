@@ -65,6 +65,7 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Krypton | both | Network stack optimizations |
 | Geyser | server | Lets Bedrock Edition clients join (UDP port 19132) |
 | Floodgate | server | Bedrock players join with their Xbox account, no Java account needed |
+| Effortless Structure | both | Build modes (lines, walls, circles, spheres), mirror and repeat patterns, and a clipboard, for Java players with the pack; adds no items or blocks, so Bedrock players see nothing different |
 | WorldEdit | both | In-game map editor (`//wand`, `//set`, `//copy`…); ops only; Bedrock-safe (no custom items) |
 | Universal Graves | server | Items go into a grave where you die instead of scattering; vanilla blocks and holograms, Bedrock-safe |
 | Polymer | server | Library for Universal Graves |

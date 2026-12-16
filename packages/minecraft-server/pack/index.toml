@@ -130,6 +130,11 @@ hash = "4bc209a3d2582098874bb3fc8d20faacebcdcfa4000e9e461f1ea06c9bce2735"
 metafile = true
 
 [[files]]
+file = "mods/effortless.pw.toml"
+hash = "a48b7f6d417e5bed15ee2f3c14eb900a8d0427d86992ce8bef2689d6d6876419"
+metafile = true
+
+[[files]]
 file = "mods/elytra-contrails-mod.pw.toml"
 hash = "d8b9f5d5112c2576f02c1075eb6d24a8603ef4246f421e031a79a7a65edc4b67"
 metafile = true
