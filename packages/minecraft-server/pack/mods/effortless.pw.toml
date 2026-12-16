@@ -1,0 +1,13 @@
+name = "Effortless Structure"
+filename = "effortless-26.3-4.1.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EF68hjiy/versions/LzLaim8k/effortless-26.3-4.1.1.jar"
+hash-format = "sha512"
+hash = "d16b192ade74ff07524527f3436148d97154babdee5040647511c082127c4acf9be796832c9b38ddeb2962fd45098738acfc0bd777ff6c36bedac30064600721"
+
+[update]
+[update.modrinth]
+mod-id = "EF68hjiy"
+version = "LzLaim8k"

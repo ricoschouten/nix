@@ -30,6 +30,11 @@ hash = "84d6a2b87db74408c8fd2fd15792bad981ffbab43e1ee96b79aabded2604141c"
 metafile = true
 
 [[files]]
+file = "mods/effortless.pw.toml"
+hash = "a48b7f6d417e5bed15ee2f3c14eb900a8d0427d86992ce8bef2689d6d6876419"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "de2e449e1257069f5b9570c66c52e30767b498c5722971a9f75a057794114d03"
 metafile = true
