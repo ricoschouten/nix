@@ -443,3 +443,18 @@ metafile = true
 file = "resourcepacks/fluid-foolish.pw.toml"
 hash = "34310e2f6a23826bbfd594f157ba8dfa2d9b2baeb1c1e85bf1f959ad0f559b7b"
 metafile = true
+
+[[files]]
+file = "shaderpacks/potato-shaders.pw.toml"
+hash = "8958fff9fcdff84582c75584b9fd89fed7e2b21f28c6a752857ce1458ffbfd26"
+metafile = true
+
+[[files]]
+file = "shaderpacks/super-duper-vanilla.pw.toml"
+hash = "11c9cf13ce20ae3302adad3929611bada16038e2ff669134c0c25ffeb7e50216"
+metafile = true
+
+[[files]]
+file = "shaderpacks/vanilla-plus-shader.pw.toml"
+hash = "6a55aacf66c97024c0ca9321bd0c6319ab080945afdfcae08f42a3f513bed8da"
+metafile = true

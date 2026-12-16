@@ -6,7 +6,7 @@ Every mod is pinned by URL and hash, so a given commit always produces the same 
 ## Mods
 
 Performance first, then visuals that only the Java client sees. Every mod is pinned in `mods/`, resource packs in
-`resourcepacks/`.
+`resourcepacks/` and shader packs in `shaderpacks/`.
 
 | Mod | Side | Purpose |
 |---|---|---|
@@ -26,6 +26,7 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | FootprintParticle | client | Mobs and players leave footprints |
 | Fancy World Animations | client | Smooth doors, trapdoors, levers and buttons, and swinging lanterns |
 | Iris | client | Shader loader; does nothing until you pick a shader pack |
+| Super Duper Vanilla, Potato Shaders, Vanilla Plus Shader | client (shader packs) | Shaders to try; pick one under Options → Video Settings → Shader Packs |
 | LambDynamicLights | client | Held torches and glowing items light the surroundings |
 | Sodium Shadowy Path Blocks | client | Vanilla smooth lighting on paths and other non-full blocks |
 | Continuity, Fusion | client | Connected textures, in the OptiFine and Fusion formats |
