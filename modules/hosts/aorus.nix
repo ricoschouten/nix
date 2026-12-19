@@ -21,6 +21,7 @@ in
       ];
 
       networking.hostName = "aorus";
+      time.timeZone = "CET";
       networking.useNetworkd = false;
       networking.networkmanager.enable = true;
       systemd.services.systemd-resolved.enable = false;
