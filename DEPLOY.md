@@ -14,6 +14,8 @@ Three routes. None has been run on the real machine yet.
 ## Before any route
 
 - Have the LUKS passphrase chosen. It is typed twice while formatting, and in US keyboard layout at every boot.
+- Know the login password, the one hashed in `secrets/ricoschouten-password.age`. It is not the LUKS
+  passphrase. It is typed in US keyboard layout on the console, and again for `sudo`.
 - Have the age key, `~/.config/age/keys.txt`. It must be on the new `/home` before the first boot: the login
   password is decrypted with it, users are immutable and root has no password.
 - In Windows, the hardware clock must be in UTC so both systems agree on the time. It already is on this
@@ -36,11 +38,14 @@ first boot, with `nixos switch --install-bootloader`.
 
 1. In an elevated PowerShell, find the target's number and attach it. The target is the disk whose
    SerialNumber reads `0025_38BB_0150_97D5.` (number 1 when this was written); the Windows drive ends in
-   `97C6` and cannot be attached while Windows runs from it.
+   `97C6` and cannot be attached while Windows runs from it. Put the target's number in place of `<n>`.
 
    ```
    Get-Disk | Select Number, FriendlyName, SerialNumber, Size
-   wsl --mount \\.\PHYSICALDRIVE1 --bare
+   ```
+
+   ```
+   wsl --mount \\.\PHYSICALDRIVE<n> --bare
    ```
 
    The drive stays attached only while WSL runs. Keep a WSL shell open until step 8 and do not run
@@ -63,7 +68,7 @@ first boot, with `nixos switch --install-bootloader`.
 4. Build the system and the formatting script before touching the drive. The override points disko at
    the WSL device, mounts under `/aorus` (`/mnt` holds the Windows drives in WSL) and keeps the boot loader
    from writing EFI variables. Run it on the branch that has the host (`desktop-host` until it is merged),
-   with everything committed: step 6 copies commits only.
+   with a clean working tree, so the system that is installed and the repo that is copied in step 6 match.
 
    ```sh
    cd ~/repos/ricoschouten/nix
@@ -89,14 +94,37 @@ first boot, with `nixos switch --install-bootloader`.
    findmnt -R /aorus
    ```
 
-6. Put the age key and the repo on the new `/home`, owned by the user (uid 1000, gid 100).
+6. Put the age key, the repo and the user's tool state on the new `/home`, owned by the user (uid 1000,
+   gid 100, the same ids as the WSL user). The repo is copied, not cloned, so local branches, stashes and
+   the GitHub remote come along. The last line copies the linked worktree `nix-main-stack`; leave it out if
+   `git worktree list` shows only one line. Until the repair after the first boot, git in the copied
+   worktree still reads the WSL repo.
 
    ```sh
    sudo install -d -m 700 -o 1000 -g 100 /aorus/home/ricoschouten
    sudo install -d -m 755 -o 1000 -g 100 /aorus/home/ricoschouten/.config
    sudo install -d -m 700 -o 1000 -g 100 /aorus/home/ricoschouten/.config/age
    sudo install -m 600 -o 1000 -g 100 ~/.config/age/keys.txt /aorus/home/ricoschouten/.config/age/keys.txt
-   git clone ~/repos/ricoschouten/nix /aorus/home/ricoschouten/repos/ricoschouten/nix
+   mkdir -p /aorus/home/ricoschouten/repos/ricoschouten
+   cp -a ~/repos/ricoschouten/nix /aorus/home/ricoschouten/repos/ricoschouten/
+   cp -a ~/repos/ricoschouten/nix-main-stack /aorus/home/ricoschouten/repos/ricoschouten/
+   ```
+
+   Optional: the GitHub login of `gh`, and the Claude Code state (login, settings, plugins, user-level
+   skills, memory and session history). Claude Code files its projects under the path of the checkout, which starts with
+   `/home/ricoschouten` on `aorus`, so the folders are renamed and the stored paths rewritten. The block
+   starts clean, so it can be run again.
+
+   ```sh
+   new=/aorus/home/ricoschouten
+   rm -rf "$new/.config/gh" "$new/.claude" "$new/.claude.json" "$new/.agents"
+   cp -a ~/.config/gh "$new/.config/"
+   cp -a ~/.claude ~/.claude.json ~/.agents "$new/"
+   for d in "$new"/.claude/projects/-home-nixos-*; do
+     mv "$d" "${d/-home-nixos-/-home-ricoschouten-}"
+   done
+   sed -i 's|/home/nixos/|/home/ricoschouten/|g' "$new/.claude.json" "$new/.claude/history.jsonl" \
+     "$new/.claude/plugins/installed_plugins.json" "$new/.claude/plugins/known_marketplaces.json"
    ```
 
 7. Install, and check that the password hash was decrypted. The check must print `hash set`. If it prints
@@ -115,7 +143,7 @@ first boot, with `nixos switch --install-bootloader`.
    ```
 
    ```
-   wsl --unmount \\.\PHYSICALDRIVE1
+   wsl --unmount \\.\PHYSICALDRIVE<n>
    ```
 
 9. Reboot, open the firmware's boot menu (F12) and pick the second Samsung drive. Then continue with
@@ -190,13 +218,12 @@ is configured.
 
 ## After the first boot
 
-Log in as `ricoschouten`. The repo is in `~/repos/ricoschouten/nix`, and `/etc/nixos` points at it. The
+Log in as `ricoschouten` with the login password, not the LUKS passphrase. The repo is in `~/repos/ricoschouten/nix`, and `/etc/nixos` points at it. The
 first switch downloads the pinned inputs, so the network must be up: wired works by itself, for Wi-Fi run
 `nmtui` first.
 
 ```sh
 systemctl --failed
-git -C ~/repos/ricoschouten/nix remote set-url origin https://github.com/ricoschouten/nix
 nixos switch --install-bootloader   # after route A
 nixos switch                        # after route B or C
 ```
@@ -209,6 +236,9 @@ Then:
 
 - Back up the LUKS header off the disk:
   `sudo cryptsetup luksHeaderBackup /dev/disk/by-partlabel/disk-main-root --header-backup-file <file>`
+- If the linked worktree was copied along, point it and the repo at each other again (their paths still
+  say `/home/nixos`), and check with `git worktree list`:
+  `git -C ~/repos/ricoschouten/nix worktree repair ~/repos/ricoschouten/nix-main-stack`
 - Check the GPU: `lsmod | grep nvidia_drm` and `nvidia-smi -q -d POWER` (the limit should read 150 W).
 - Generate the hardware report, which will replace the hand-listed kernel modules in
   `modules/hosts/aorus.nix` through `hardware.facter.reportPath`:
