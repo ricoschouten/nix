@@ -3,11 +3,11 @@
 How to put NixOS on the desktop PC (`aorus`). It goes on the second NVMe drive; Windows stays on the first.
 The disk layout, the emptied root and the secrets are described in the [README](README.md).
 
-Three routes. None has been run on the real machine yet.
+Three routes. `aorus` was installed with route A on 2026-12-19; the others have not been run.
 
 | Route | From | State |
 | --- | --- | --- |
-| [A](#a-from-wsl-on-the-same-machine) | WSL on the PC itself, onto the drive attached to WSL | The system and the scripts build; the steps that need `sudo` are untested |
+| [A](#a-from-wsl-on-the-same-machine) | WSL on the PC itself, onto the drive attached to WSL | Steps 1 to 8 ran on 2026-12-19 |
 | [B](#b-from-the-nixos-installer-usb) | The NixOS installer USB, at the PC | Standard disko install; untested |
 | [C](#c-with-nixos-anywhere-from-another-host) | Any other NixOS or nix-darwin host, over SSH | Needs changes first; see the section |
 
@@ -59,10 +59,11 @@ first boot, with `nixos switch --install-bootloader`.
    export DISK=/dev/sdX
    ```
 
-3. Load the kernel modules for LUKS and btrfs.
+3. Load the kernel modules for LUKS and btrfs. It prints nothing;
+   `grep -E '^(dm_crypt|btrfs) ' /proc/modules` must then show both.
 
    ```sh
-   sudo "$(nix build --no-link --print-out-paths nixpkgs#kmod)/bin/modprobe" -d / -a dm_crypt btrfs
+   sudo "$(nix build --no-link --print-out-paths nixpkgs#kmod.out)/bin/modprobe" -d / -a dm_crypt btrfs
    ```
 
 4. Build the system and the formatting script before touching the drive. The override points disko at
@@ -120,15 +121,19 @@ first boot, with `nixos switch --install-bootloader`.
    rm -rf "$new/.config/gh" "$new/.claude" "$new/.claude.json" "$new/.agents"
    cp -a ~/.config/gh "$new/.config/"
    cp -a ~/.claude ~/.claude.json ~/.agents "$new/"
-   for d in "$new"/.claude/projects/-home-nixos-*; do
-     mv "$d" "${d/-home-nixos-/-home-ricoschouten-}"
+   for d in "$new"/.claude/projects/-home-nixos*; do
+     mv "$d" "${d%/*}/-home-ricoschouten${d##*/-home-nixos}"
    done
-   sed -i 's|/home/nixos/|/home/ricoschouten/|g' "$new/.claude.json" "$new/.claude/history.jsonl" \
+   sed -i 's|/home/nixos|/home/ricoschouten|g' "$new/.claude.json" "$new/.claude/history.jsonl" \
      "$new/.claude/plugins/installed_plugins.json" "$new/.claude/plugins/known_marketplaces.json"
    ```
 
 7. Install, and check that the password hash was decrypted. The check must print `hash set`. If it prints
    `NO HASH`, nothing or an error, do not reboot: fix the key or the secret and run the install again.
+   When the `[agenix]` lines of the install show no error, the key is right and the secret does not hold a
+   hash. Replace it as the [README](README.md#secrets) describes, commit, repeat the first build of step 4,
+   copy the repo again (remove the copy first) and run this step again. The boot menu then lists two
+   generations; the older one still has the bad secret.
 
    ```sh
    sudo nixos-install --root /aorus --system "$(readlink -f /tmp/aorus-system)" --no-root-passwd --no-channel-copy

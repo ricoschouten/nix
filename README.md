@@ -107,11 +107,12 @@ before it creates the users.
 | `git-signing-key.age` | home-manager, every host | SSH key that signs commits |
 | `ricoschouten-password.age` | NixOS on `aorus` | Hash of the login password |
 
-To add or edit a secret, list it in `secrets/agenix-rules.nix`, then:
+To add or edit a secret, list it in `secrets/agenix-rules.nix`, then run agenix in `secrets/`, where it
+finds that file by itself:
 
 ```sh
 cd secrets
-RULES=./agenix-rules.nix agenix -e <name>.age
+agenix -e <name>.age
 ```
 
 Users on `aorus` are declared in the configuration (`users.mutableUsers = false`), so a password set with
@@ -119,8 +120,12 @@ Users on `aorus` are declared in the configuration (`users.mutableUsers = false`
 
 ```sh
 cd secrets
-mkpasswd -m yescrypt | RULES=./agenix-rules.nix agenix -e ricoschouten-password.age
+mkpasswd -m yescrypt | agenix -e ricoschouten-password.age
+agenix -d ricoschouten-password.age -i ~/.config/age/keys.txt | grep -c '^[$]y[$]'
 ```
+
+`mkpasswd` asks for the password once and shows nothing while it is typed. The last line must print `1`:
+the secret then holds a yescrypt hash. With anything else in it, nobody can log in after the next boot.
 
 The key must be at `/home/ricoschouten/.config/age/keys.txt`, owned by the user, before the first boot of
 `aorus`. Without it the password is not decrypted and nobody can log in; root has no password. To get back
