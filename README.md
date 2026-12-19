@@ -21,6 +21,7 @@ System and home configuration for my machines, as one flake built with
 | `packages/<name>/` | A package: `package.nix` plus everything it owns (scripts, data) |
 | `secrets/` | agenix secrets, encrypted, with their rules in `agenix-rules.nix` |
 | `DEPLOY.md` | How to install `aorus`: from WSL on the PC, from the installer USB, or with nixos-anywhere |
+| `HANDOFF.md` | Temporary notes for the first work on `aorus`: unpushed branches, what stayed in the WSL home, open decisions |
 | `.vscode/` | VS Code settings: nix-ide with nixd, which gets the options of every host from the flake |
 | `.github/workflows/` | Releases the hantverk `.mrpack` from `hantverk-v*` tags |
 
