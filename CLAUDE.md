@@ -24,7 +24,7 @@ any skill or plugin default.
 
    ```sh
    nix build "git+file://$HOME/repos/ricoschouten/nix?ref=<branch>#<package>"
-   sudo nixos-rebuild test --flake "git+file://$HOME/repos/ricoschouten/nix?ref=<branch>#wsl"
+   sudo nixos-rebuild test --flake "git+file://$HOME/repos/ricoschouten/nix?ref=<branch>#<host>"
    nix build github:ricoschouten/nix/<branch>#<package>          # pushed branches
    ```
 
@@ -57,8 +57,9 @@ any skill or plugin default.
 ## Quality
 
 13. Format Nix with `nix fmt` (nixfmt). Formatting for other languages is decided per project.
-14. Before committing, `nix flake check` must pass: it evaluates `wsl` and, through `checks.mba`, `mba`
-    (only evaluated from WSL). Build the packages that changed, and run them when that is the only real test.
+14. Before committing, `nix flake check` must pass: it evaluates `wsl`, `aorus` and, through `checks.mba`,
+    `mba` (only evaluated from Linux). Build the packages that changed, and run them when that is the only
+    real test.
 15. READMEs stay plain and accurate, at the root README's current level of detail. A change updates the
     tables it affects in the same commit (layout, packages, services, pins, secrets, backups).
     Cross-cutting concerns such as backups stay together in the root README. Every package has its own
@@ -66,8 +67,9 @@ any skill or plugin default.
 
 ## Environment
 
-16. The user tests on the `wsl` host (NixOS-WSL). `nixos switch` and `nixos-rebuild` need `sudo`, so they
-    are the user's to run; stop at evaluating and building.
+16. The user tests on the host they are working on: `aorus` (bare metal) or `wsl` (NixOS-WSL).
+    `nixos switch` and `nixos-rebuild` need `sudo`, so they are the user's to run; stop at evaluating and
+    building.
 17. The user edits in VS Code and Neovim with nixd, which reads the flake from `~/repos/ricoschouten/nix`
     itself: nixd won't load a flake through the `/etc/nixos` symlink.
 
@@ -75,9 +77,13 @@ any skill or plugin default.
 
 - `main`: the hosts (tack pins, wsl, mba, nixd, flake checks), commit signing, minecraft-server, the README
   and these rules.
-- `machien-stack`: celld and the machien-stack Worker app; next to work on. See its `HANDOFF.md`.
+- `desktop-host`: the `aorus` desktop host, `DEPLOY.md` and `HANDOFF.md`; `aorus` runs from it until it is
+  merged.
+- `machien-stack`: celld and the machien-stack Worker app, with the client rewritten in Solid.
 - `ladybird`: Ladybird on wsl through nix-ld; WIP.
 - `mail`: `.local` names (Caddy, Avahi, quick tunnels) with Stalwart and Bulwark; WIP.
+- `open-iov`: the `vgpu-rs` package and module; parked, not wired into any host.
+- `pack-test`: the hantverk pack with `visual-mods` and `effortless-structure` merged for testing.
 
 ## Claude Code setup
 
