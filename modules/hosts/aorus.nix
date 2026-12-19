@@ -38,6 +38,7 @@ in
       ];
       boot.kernelModules = [ "kvm-intel" ];
       hardware.enableRedistributableFirmware = true;
+      hardware.cpu.intel.updateMicrocode = true;
 
       disko.devices.disk.main = {
         type = "disk";
