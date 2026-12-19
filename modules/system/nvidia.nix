@@ -4,6 +4,11 @@
     {
       services.xserver.videoDrivers = [ "nvidia" ];
       hardware.graphics.enable = true;
+      boot.kernelModules = [
+        "nvidia"
+        "nvidia_modeset"
+        "nvidia_drm"
+      ];
       hardware.nvidia = {
         open = false;
         modesetting.enable = true;
