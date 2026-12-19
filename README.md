@@ -6,6 +6,7 @@ System and home configuration for my machines, as one flake built with
 | Host | Platform | Built with |
 | --- | --- | --- |
 | `wsl` | NixOS-WSL, x86_64-linux | NixOS + home-manager |
+| `aorus` | Desktop PC (Intel i9-10900X, NVIDIA GTX 1050 Ti), x86_64-linux | NixOS + home-manager |
 | `mba` | MacBook Air, aarch64-darwin | nix-darwin + home-manager |
 
 ## Layout
@@ -33,12 +34,31 @@ Every folder in `packages/` becomes `pkgs.<name>` and `nix build .#<name>`.
 
 ## Location
 
-The repo lives in `~/repos/ricoschouten/nix`. On `wsl`, `/etc/nixos` is a symlink to it
-(a tmpfiles rule in `modules/hosts/wsl.nix`), so `nixos-rebuild` and the `nixos` command find it there.
+The repo lives in `~/repos/ricoschouten/nix`. On the NixOS hosts, `/etc/nixos` is a symlink to it
+(a tmpfiles rule in the host's file in `modules/hosts/`), so `nixos-rebuild` and the `nixos` command find it
+there. On `aorus` the rule puts the link back at every boot, because `/` starts empty; the repo itself is in
+`/home`, which is kept.
+
+## Disk and ephemeral root (aorus)
+
+`aorus` has NixOS on its second NVMe drive, laid out by [disko](https://github.com/nix-community/disko):
+a 2 GiB ESP at `/boot` and a LUKS2 container, opened with a passphrase at boot, holding one btrfs
+filesystem. Windows stays on the first drive and is started from the firmware's boot menu. Swap is zram only.
+
+| Subvolume | Mounted at | Kept across boots |
+| --- | --- | --- |
+| `root` | `/` | No. At every boot the initrd moves it to `old_roots/<timestamp>` and creates an empty one; old roots are deleted after 30 days. |
+| `home` | `/home` | Yes |
+| `nix` | `/nix` | Yes |
+| `persist` | `/persist` | Yes. [preservation](https://github.com/nix-community/preservation) bind-mounts the system paths listed in `modules/system/ephemeral-root.nix` and `modules/hosts/aorus.nix` from here (machine id, `/var/lib/nixos`, `/var/log`, systemd coredumps and timer stamps, NetworkManager connections). |
+
+Anything written elsewhere is gone after a reboot. To keep a path, add it to
+`preservation.preserveAt."/persist"`. To look in an old root:
+`sudo mount -o subvol=/ /dev/mapper/cryptroot /mnt`.
 
 ## Daily use
 
-On NixOS, the `nixos` command wraps the usual steps:
+On NixOS (`wsl`, `aorus`), the `nixos` command wraps the usual steps; it picks the host by hostname:
 
 ```sh
 nixos switch             # rebuild and switch
@@ -70,8 +90,15 @@ tack undo                         # revert the last tack edit
 ## Secrets
 
 Secrets are encrypted with [agenix](https://github.com/ryantm/agenix) to one post-quantum age identity,
-`~/.config/age/keys.txt`, which every host has. home-manager decrypts them at activation into
-`/run/user/<uid>/agenix/`, and links them where they are used (the git signing key to `~/.ssh/git-signing-key`).
+`~/.config/age/keys.txt`, which every host has. home-manager decrypts user secrets at activation into
+`/run/user/<uid>/agenix/`, and links them where they are used (the git signing key to
+`~/.ssh/git-signing-key`). On `aorus`, NixOS decrypts system secrets with the same key into `/run/agenix/`
+before it creates the users.
+
+| Secret | Used by | Holds |
+| --- | --- | --- |
+| `git-signing-key.age` | home-manager, every host | SSH key that signs commits |
+| `ricoschouten-password.age` | NixOS on `aorus` | Hash of the login password |
 
 To add or edit a secret, list it in `secrets/agenix-rules.nix`, then:
 
@@ -80,12 +107,30 @@ cd secrets
 RULES=./agenix-rules.nix agenix -e <name>.age
 ```
 
+Users on `aorus` are declared in the configuration (`users.mutableUsers = false`), so a password set with
+`passwd` is gone after the next boot. To set or change it, replace the secret and rebuild:
+
+```sh
+cd secrets
+mkpasswd -m yescrypt | RULES=./agenix-rules.nix agenix -e ricoschouten-password.age
+```
+
+The key must be at `/home/ricoschouten/.config/age/keys.txt`, owned by the user, before the first boot of
+`aorus`. Without it the password is not decrypted and nobody can log in; root has no password. To get back
+in, press `e` on the entry in the systemd-boot menu, add `systemd.debug_shell`, boot, enter the LUKS
+passphrase and switch to tty9 (Ctrl+Alt+F9) for a root shell, then restore the key or the secret.
+
 ## Backups
 
 | Path | Back up? | Why |
 | --- | --- | --- |
-| `~/.config/age/keys.txt` | **Yes, offline** (password manager or similar) | The only key that decrypts `secrets/*.age`. Without it on any host, every secret has to be replaced and re-encrypted, and the signing key re-uploaded to GitHub. |
+| `~/.config/age/keys.txt` | **Yes, offline** (password manager or similar) | The only key that decrypts `secrets/*.age`. Without it on any host, every secret has to be replaced and re-encrypted, and the signing key re-uploaded to GitHub. On `aorus` it also decrypts the login password. |
 | This repo | GitHub is the backup | Push after committing. |
 | `secrets/*.age`, `secrets/*.pub` | No | In the repo. |
 | `~/.ssh/git-signing-key` | No | Decrypted again at every activation. |
+| `aorus`: LUKS passphrase | **Yes, offline** | The only way to open the disk; there is no second key slot or recovery key. |
+| `aorus`: LUKS header | **Yes, off the disk**, after installing and after changing the passphrase: `sudo cryptsetup luksHeaderBackup /dev/disk/by-partlabel/disk-main-root --header-backup-file <file>` | If the header is damaged the whole disk is unreadable, even with the passphrase. |
+| `aorus`: `/home` | Yes, whatever is not in a repo | Kept across boots, but on one disk and without snapshots. |
+| `aorus`: `/persist` | No | Wi-Fi connections, logs and the machine id; all can be recreated. |
+| `aorus`: `/`, `/nix`, `/boot` | No | `/` is wiped at every boot; the rest is rebuilt from this repo. |
 | Minecraft server data | See [its README](packages/minecraft-server/pack/README.md#backups) | World and settings live outside the repo. |

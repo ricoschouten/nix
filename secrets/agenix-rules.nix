@@ -3,4 +3,5 @@ let
 in
 {
   "git-signing-key.age".publicKeys = [ age ];
+  "ricoschouten-password.age".publicKeys = [ age ];
 }
