@@ -1,0 +1,27 @@
+{
+  flake.modules.nixos.nvidia =
+    { config, ... }:
+    {
+      services.xserver.videoDrivers = [ "nvidia" ];
+      hardware.graphics.enable = true;
+      hardware.nvidia = {
+        open = false;
+        modesetting.enable = true;
+        nvidiaPersistenced = true;
+        package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      };
+    };
+
+  flake.modules.nixos.nvidia-power-limit =
+    { config, ... }:
+    {
+      systemd.services.nvidia-power-limit = {
+        wantedBy = [ "multi-user.target" ];
+        after = [ "nvidia-persistenced.service" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 150";
+        };
+      };
+    };
+}
