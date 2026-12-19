@@ -1,8 +1,9 @@
 # open-iov-rs on a bare-metal NixOS host
 
-Research for running [open-iov-rs](https://github.com/luke/open-iov-rs) on a new bare-metal NixOS host
-in this flake. Nothing here is wired into the flake yet. When the work starts, this file becomes
-`packages/vgpu-rs/README.md` plus the README changes listed at the end.
+Research for running [open-iov-rs](https://github.com/luke/open-iov-rs) on an upcoming bare-metal NixOS
+host. The host's config is written separately; this branch covers only what open-iov-rs needs and the
+pieces the host would import. Nothing here is wired into the flake yet. When the work starts, this file
+becomes `packages/vgpu-rs/README.md`.
 
 ## What open-iov-rs is
 
@@ -61,87 +62,71 @@ stdenv.mkDerivation {
 
 Not checked: anything on real hardware, and the from-source Rust build.
 
-## Open questions
+## Inputs from the host config
 
-These decide parts of the plan; answers go here.
+Left open until the host config exists; nothing below assumes an answer.
 
-1. Which machine and which GPU? The GPU must be on the admitted list, and ideally one of the verified ones.
-2. What drives the host's display: an iGPU, a second GPU, or nothing (headless)? The vGPU card can't.
-3. CPU vendor (for `intel_iommu=on` or `amd_iommu=on`), and does the firmware offer Above 4G decoding and
-   Resizable BAR? Without ReBAR the module falls back to a trapped BAR1, which is slower.
-4. Host name, disks and boot loader (systemd-boot is the default; Secure Boot off).
-5. Guests: Linux, Windows or both, and managed how? libvirt (closest to the upstream QEMU examples) or
-   microvm.nix (declarative, but untested with mdevs).
-6. Are the guests trusted? Upstream says not to rely on the isolation yet.
+- The GPU: model, PCI ID and BDF. It must be on the admitted list.
+- The CPU vendor, which decides `intel_iommu=on` or `amd_iommu=on`.
+- The kernel the host uses (`boot.kernelPackages`).
+- Whether the firmware has Above 4G decoding and Resizable BAR on (without ReBAR the module uses a
+  slower trapped BAR1), and whether Secure Boot is on (then the module has to be signed with an enrolled
+  key).
+- What else uses GPUs on the host; the card given to `vgpu_rs` is lost to the host.
+- How the guests are defined and started, and which OS they run.
 
-## Plan
-
-### In repo terms
+## Pieces this branch would add
 
 | Path | Holds |
 | --- | --- |
-| `.tack/pins.toml` | `vgpu-rs`: the release DKMS tarball as a `--fixed` pin, in a new `gpu` group. Later, if built from source: the repo itself plus a nightly Rust pin (fenix or rust-overlay) |
-| `packages/vgpu-rs/package.nix` | The kernel module, taking `linuxPackages` as an argument so a host can override it with `config.boot.kernelPackages`; also installs `vgpu-rs-ctl` |
+| `.tack/pins.toml` | `vgpu-rs`: the release DKMS tarball as a `--fixed` pin |
+| `packages/vgpu-rs/package.nix` | The kernel module, taking `linuxPackages` as an argument so the host can build it for its own kernel; also installs `vgpu-rs-ctl` |
 | `packages/vgpu-rs/README.md` | What it is, how to load it, the warnings above |
-| `modules/services/vgpu-rs.nix` | `flake.modules.nixos.vgpu-rs`: options for the GPU (`bdf`, PCI ID) and the mdevs (name, profile, fixed UUID), and everything the host needs (below) |
-| `modules/hosts/<name>.nix` | The bare-metal host: hardware config from `nixos-generate-config`, boot loader, `modules.nixos.base`, `modules.nixos.vgpu-rs` |
-| `modules/services/libvirt.nix` (or a microvm module) | The guests, depending on question 5 |
+| A NixOS module, `flake.modules.nixos.vgpu-rs` | Options for the GPU and the mdevs, and the settings below; the host imports it |
 
-`nix flake check` then evaluates the new host next to `wsl`; the package builds on `wsl` as
-`nix build .#vgpu-rs`.
+Where the NixOS module's file goes, and how the host and its guests are set up, follow the host config.
 
-### What `vgpu-rs.nix` sets
+### What upstream requires of the host
 
-- `boot.extraModulePackages = [ (pkgs.vgpu-rs.override { linuxPackages = config.boot.kernelPackages; }) ]`.
-- `boot.kernelParams`: `intel_iommu=on` or `amd_iommu=on`, without `iommu=pt`.
-- `boot.blacklistedKernelModules`: `nouveau`, `nvidia*`, `nova_core`, so nothing claims the card.
-- `boot.initrd.kernelModules` / `boot.extraModprobeConfig`: bind the card to `vfio-pci` early
-  (`options vfio-pci ids=10de:xxxx`), and load `vfio`, `vfio_iommu_type1`, `mdev`.
-- The firmware comes from `linux-firmware`, which `hardware.enableRedistributableFirmware` adds; the
-  generated hardware config turns that on.
-- A `vgpu-rs` systemd service (oneshot, `RemainAfterExit`):
-  - start: PCI function reset of the card, `modprobe vgpu_rs bdf=… hazard_ack=1 boot_gsp=1`, wait for
-    `mdev_supported_types`, create each configured mdev with its fixed UUID;
-  - stop: remove the mdevs, `rmmod vgpu_rs`, and fail loudly unless dmesg shows the clean teardown
-    (`WPR2_HI=0x00000000`). Ordered before shutdown, after the VMs stop, so the GPU never stays latched.
-  - No automatic restart: a failed teardown needs a reboot, not a reload.
-- The module is never autoloaded at boot by `boot.kernelModules`; only the service loads it.
+From the upstream production guide and `vgpu-rs-ctl.sh`; each maps to a NixOS option the module would set:
 
-### Phases
+- The module built for the host's kernel (`boot.extraModulePackages`).
+- The IOMMU in translation mode: `intel_iommu=on` or `amd_iommu=on`, without `iommu=pt` (`boot.kernelParams`).
+- No host driver on the card: `nouveau` and `nvidia` blacklisted, the card bound to `vfio-pci` or left
+  unbound.
+- `vfio`, `vfio_iommu_type1` and `mdev` loaded before `vgpu_rs`.
+- The `570.144` firmware from `linux-firmware` (`hardware.enableRedistributableFirmware` or `hardware.firmware`).
+- Loading: PCI function reset of the card, then `modprobe vgpu_rs bdf=<BDF> hazard_ack=1 boot_gsp=1`,
+  then mdevs created through `mdev_supported_types/<type>/create`.
+- Unloading: mdevs removed, then `rmmod vgpu_rs`, with `WPR2_HI=0x00000000` in dmesg. After a failed
+  teardown upstream says not to reload without a reboot.
+- Guests attach an mdev as `vfio-pci` with `sysfsdev=/sys/bus/mdev/devices/<uuid>`, behind a
+  `pcie-root-port` (CUDA's `nvidia-uvm` needs it on x86_64), and run NVIDIA `570.144` (Linux) or `572.83`
+  (Windows).
 
-Each phase ends on its branch with `nix flake check` passing and the user running the `sudo` steps.
+Whether loading and unloading become a systemd service, and when it runs, depends on how the host starts
+its guests.
 
-1. **Hardware.** Firmware settings (IOMMU, Above 4G decoding, ReBAR, CSM off, Secure Boot off). Plain
-   NixOS install; add the host to the flake with `modules.nixos.base` only.
-   Done when the host switches to its flake config and `/sys/kernel/iommu_groups` is populated.
-2. **Package.** The tack pin and `packages/vgpu-rs`. Done when `.#vgpu-rs` builds for the host's kernel.
-3. **Manual load.** The host config without the service; load by hand with `vgpu-rs-ctl load`, create one
-   `pci-4g` mdev, unload. Done when dmesg shows GSP-RM boot, the VRAM scrub and the clean teardown.
-4. **Service.** The systemd unit and the mdev options. Done when a reboot brings the mdevs back with the
-   same UUIDs and a shutdown tears down cleanly.
-5. **Guest.** A Linux guest with NVIDIA `570.144` (a custom `hardware.nvidia.package`, since nixpkgs has
-   moved on), attached behind a `pcie-root-port` (CUDA's `nvidia-uvm` needs it). Done when `nvidia-smi`
-   and a CUDA sample run in the guest. Windows (`572.83`) after that, if wanted.
-6. **From source (optional).** Build `vgpu_rs_rust.o_shipped` from the repo with a pinned nightly and
-   `rust-src`, instead of trusting the prebuilt object; maybe run upstream's `cargo test`, Verus and Kani
-   as flake checks.
+### Steps
+
+1. **Package.** The pin and `packages/vgpu-rs`. Done when `.#vgpu-rs` builds for the host's kernel.
+2. **NixOS module.** The settings above, for the host to import. Done when the host evaluates with it.
+3. **Manual load** on the host, with `vgpu-rs-ctl`: load, create one mdev, remove it, unload. Done when
+   dmesg shows GSP-RM boot, the VRAM scrub and the clean teardown.
+4. **Guest.** One guest with the matching NVIDIA driver. Done when `nvidia-smi` and a CUDA sample run in it.
+5. **From source (optional).** Build `vgpu_rs_rust.o_shipped` from the repo with a pinned nightly and
+   `rust-src` instead of using the prebuilt object.
 
 ### Risks
 
-- Kernel updates: the C side uses internal VFIO/mdev and PCI APIs. A `nixos update` that moves the kernel
-  can break the build (caught by `nix flake check` only if the host's toplevel is built, not just
-  evaluated). Option: pin the host to `linuxPackages` rather than `_latest`.
+- Kernel updates: the C side uses internal VFIO/mdev and PCI APIs, so a kernel update can break the build.
 - Firmware updates: the module asks for versioned file names, so a newer `linux-firmware` only breaks it if
   the `570.144` files are dropped.
-- The project is alpha and changes quickly. Update the pin deliberately, on its own.
-- A crash or failed teardown takes the host down with it. Keep this host free of anything else important,
-  and back up guest disks.
+- The project is alpha and changes quickly; update the pin on its own.
+- A crash or a failed teardown affects the whole host.
 
 ## README changes when this lands
 
-- Hosts table: the new host.
-- Layout table: `modules/services/` if it isn't there yet.
 - Packages table: `vgpu-rs`, linking its README.
-- Pins: the `gpu` group.
-- Backups: guest disk images (under `/var/lib/libvirt` or wherever question 5 puts them); the mdevs
-  themselves hold nothing worth keeping.
+- Pins: the new pin.
+- Whatever the host config adds (hosts, layout, backups) comes with the host.
