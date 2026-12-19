@@ -245,8 +245,10 @@ Then:
   say `/home/nixos`), and check with `git worktree list`:
   `git -C ~/repos/ricoschouten/nix worktree repair ~/repos/ricoschouten/nix-main-stack`
 - Check the GPU: `lsmod | grep nvidia_drm` and `nvidia-smi -q -d POWER` (the limit should read 150 W).
-- Generate the hardware report, which will replace the hand-listed kernel modules in
-  `modules/hosts/aorus.nix` through `hardware.facter.reportPath`:
+- The hardware report `modules/hosts/aorus-facter.json` tells NixOS which kernel modules and drivers the
+  machine needs; `modules/hosts/aorus.nix` reads it through `hardware.facter.reportPath`. Generate it again
+  after changing hardware. The repo is public, so replace the drive and monitor serial numbers in it with
+  `redacted` before committing:
 
   ```sh
   cd ~/repos/ricoschouten/nix

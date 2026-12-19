@@ -28,17 +28,17 @@ Route A, steps 1 to 8, on 2026-12-19. What differs from a plain run of DEPLOY.md
 
 ## Still to do from the first boot
 
-These need `sudo`; the commands are in [After the first boot](DEPLOY.md#after-the-first-boot):
-
-1. Back up the LUKS header off the disk.
-2. Generate the hardware report, then use it (see the to-do list).
+The LUKS header backup was made, as `~/aorus-luks-header.img`, but it is on the disk it protects. Move it
+to a USB stick or another machine.
 
 There is no desktop yet: `aorus` boots to a text console. The choice is niri; setting it up is next.
 
 ## Reading the old disks
 
 Windows and the WSL install stay on the first drive, untouched. Shut Windows down normally before reading
-it from `aorus`. None of this has been run yet.
+it from `aorus`. The Minecraft server data was copied this way on 2026-12-19, with one change: the image
+had a log to replay, so it was copied to the home directory first and repaired and mounted there (see
+below).
 
 ```sh
 sudo mkdir -p /mnt/windows /mnt/wsl
@@ -59,8 +59,18 @@ ls /mnt/wsl/home/nixos
 
 `find` must print exactly one file. `noload` skips the ext4 journal, so if WSL was not stopped cleanly the
 newest files can be old or missing; `sudo dmesg | tail` after the mount shows whether recovery was skipped.
-If that happened, or `qemu-nbd` says the image has a log that needs to be replayed, start Windows, run
-`wsl --shutdown`, shut Windows down and try again. To let go again:
+If that happened, or `qemu-nbd` says the image has a log that needs to be replayed, either start Windows,
+run `wsl --shutdown`, shut Windows down and try again, or work on a copy, which leaves the Windows drive
+untouched. The image is about 67 GB:
+
+```sh
+cp "$vhdx" ~/wsl-ext4.vhdx
+qemu-img check -r all ~/wsl-ext4.vhdx
+sudo qemu-nbd --connect=/dev/nbd0 ~/wsl-ext4.vhdx
+sudo mount /dev/nbd0 /mnt/wsl
+```
+
+To let go again:
 
 ```sh
 sudo umount /mnt/wsl
@@ -91,7 +101,7 @@ Not copied by the install. All of it can be reached as described under "Reading 
 
 | Path in the WSL home | Size | What |
 | --- | --- | --- |
-| `.local/share/minecraft-server` | 1.7 GB | The Minecraft server's world and settings. **Still has to be copied**; see the to-do list |
+| `.local/share/minecraft-server` | 1.7 GB | The Minecraft server's world and settings. Copied to the same path on `aorus` on 2026-12-19 |
 | `repos/ricoschouten/nix-main-stack` | small | The worktree with the uncommitted `packages/app/`; the same files are in `stash@{0}` |
 | `projects/rari` | 295 MB | A project that is not a git repository |
 | `apps/ladybird-2026.49.1` | 437 MB | The Ladybird AppImage of the `ladybird` branch; can be downloaded again |
@@ -115,18 +125,6 @@ Each is a choice to make, not something to assume:
 
 ## To do after the install
 
-- Copy the Minecraft server data. The install does not bring it along, and the world exists only in the
-  WSL home. With the old disks mounted as described above:
-
-  ```sh
-  mkdir -p ~/.local/share
-  cp -a /mnt/wsl/home/nixos/.local/share/minecraft-server ~/.local/share/
-  ```
-
-  The server reads it from `~/.local/share/minecraft-server`; its
-  [README](packages/minecraft-server/pack/README.md#backups) says what to back up.
-- Use the hardware report: set `hardware.facter.reportPath` in `modules/hosts/aorus.nix` and remove the
-  hand-listed `boot.initrd.availableKernelModules` and `boot.kernelModules`.
 - Route C in DEPLOY.md (nixos-anywhere) is not ready: it needs a `passwordFile` for LUKS in the disko
   layout. Deploying to a running `aorus` from another host needs sshd, an authorised key and the SSH host
   keys in `/persist`.

@@ -29,15 +29,7 @@ in
       boot.loader.efi.canTouchEfiVariables = true;
       boot.loader.systemd-boot.bootCounting.enable = true;
 
-      boot.initrd.availableKernelModules = [
-        "nvme"
-        "xhci_pci"
-        "ahci"
-        "usbhid"
-        "usb_storage"
-        "sd_mod"
-      ];
-      boot.kernelModules = [ "kvm-intel" ];
+      hardware.facter.reportPath = ./aorus-facter.json;
       hardware.enableRedistributableFirmware = true;
       hardware.cpu.intel.updateMicrocode = true;
 
