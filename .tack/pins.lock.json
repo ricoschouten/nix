@@ -12,7 +12,8 @@
     "packwiz-installer": "https://github.com/packwiz/packwiz-installer/releases/download/v0.5.8/packwiz-installer.jar",
     "packwiz-installer-bootstrap": "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar",
     "tack": "github:manic-systems/tack",
-    "tuios": "github:Gaurav-Gosain/tuios"
+    "tuios": "github:Gaurav-Gosain/tuios",
+    "vgpu-rs-dkms": "https://github.com/luke/open-iov-rs/releases/download/v0.7.0-alpha.3/vgpu_rs-0.7.0-alpha.3-x86_64-dkms.tar.gz"
   },
   "agenix": {
     "type": "github",
@@ -124,5 +125,11 @@
     "narHash": "sha256-fw5Mad5c22ofs+FzhF7MPYYy2IBkQ6ZtGjLwZ2eehaw=",
     "lastModified": 1795553191,
     "public": true
+  },
+  "vgpu-rs-dkms": {
+    "type": "fixed",
+    "url": "https://github.com/luke/open-iov-rs/releases/download/v0.7.0-alpha.3/vgpu_rs-0.7.0-alpha.3-x86_64-dkms.tar.gz",
+    "sha256": "sha256-LZh8TY/Gz9HVBIih+zh+MF47EBrJ4qDDwK4fW9Ysh8Y=",
+    "unpack": "tarball"
   }
 }

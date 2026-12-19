@@ -49,3 +49,8 @@ unpack = "file"
 url = "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
 type = "fixed"
 unpack = "file"
+
+[inputs.vgpu-rs-dkms]
+url = "https://github.com/luke/open-iov-rs/releases/download/v0.7.0-alpha.3/vgpu_rs-0.7.0-alpha.3-x86_64-dkms.tar.gz"
+type = "fixed"
+unpack = "tarball"

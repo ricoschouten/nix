@@ -14,7 +14,7 @@ in
     {
       tack = inputs.tack.packages.${final.stdenv.hostPlatform.system}.default;
       inherit (inputs.nix-minecraft.legacyPackages.${final.stdenv.hostPlatform.system}) fabricServers;
-      inherit (inputs) packwiz-installer packwiz-installer-bootstrap;
+      inherit (inputs) packwiz-installer packwiz-installer-bootstrap vgpu-rs-dkms;
     }
     // lib.genAttrs names (name: final.callPackage (dir + "/${name}/package.nix") { });
 

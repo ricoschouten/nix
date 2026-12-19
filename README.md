@@ -30,6 +30,7 @@ Every folder in `packages/` becomes `pkgs.<name>` and `nix build .#<name>`.
 | --- | --- |
 | `nixos-cli` | The `nixos` command, below |
 | `minecraft-server` | The hantverk Fabric server, its packwiz pack, and a dashboard, RCON console and log viewer for it; see [its README](packages/minecraft-server/pack/README.md) |
+| `vgpu-rs` | The open-iov-rs vGPU kernel module (`vgpu_rs`) and its control script, `vgpu-rs-ctl`; see [its README](packages/vgpu-rs/README.md) |
 
 ## Location
 
@@ -58,8 +59,9 @@ Format with `nix fmt`.
 ## Pins
 
 `.tack/pins.toml` lists every input. Groups (`system`, `hosts`, `shell`, `tui`, `editor`) can be updated
-together with `nixos update <group>`. Besides flakes, tack pins single files: the packwiz installer jars
-are `--fixed --unpack=file` pins, so they update and lock like everything else.
+together with `nixos update <group>`. Besides flakes, tack pins release files: the packwiz installer jars
+are `--fixed --unpack=file` pins and the open-iov-rs DKMS tarball (`vgpu-rs-dkms`) is a `--fixed` pin, so
+they update and lock like everything else.
 
 ```sh
 tack add <name> <url>             # add a pin, then use it as inputs.<name>
