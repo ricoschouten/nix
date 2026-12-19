@@ -25,6 +25,17 @@ follows = { nixpkgs = "nixpkgs" }
 [inputs.hosts.nixos-wsl]
 url = "gh:nix-community/NixOS-WSL/main"
 
+[inputs.hosts.srvos]
+url = "gh:nix-community/srvos"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hosts.disko]
+url = "gh:nix-community/disko"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hosts.preservation]
+url = "gh:nix-community/preservation"
+
 [inputs.shell.agenix]
 url = "gh:ryantm/agenix"
 follows = { nixpkgs = "nixpkgs" }
