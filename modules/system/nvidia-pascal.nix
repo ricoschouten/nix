@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.nvidia =
+  flake.modules.nixos.nvidia-pascal =
     { config, ... }:
     {
       services.xserver.videoDrivers = [ "nvidia" ];
@@ -11,13 +11,14 @@
       ];
       hardware.nvidia = {
         open = false;
+        gsp.enable = false;
         modesetting.enable = true;
         nvidiaPersistenced = true;
         package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
       };
     };
 
-  flake.modules.nixos.nvidia-power-limit =
+  flake.modules.nixos.gtx-1050-ti-power-limit =
     { config, ... }:
     {
       systemd.services.nvidia-power-limit = {

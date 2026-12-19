@@ -128,8 +128,8 @@ in
     system = "x86_64-linux";
     modules = [
       modules.nixos.base
-      modules.nixos.nvidia
-      modules.nixos.nvidia-power-limit
+      modules.nixos.nvidia-pascal
+      modules.nixos.gtx-1050-ti-power-limit
       modules.nixos.performance
       modules.nixos.ephemeral-root
       modules.nixos.aorus
