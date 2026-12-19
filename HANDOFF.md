@@ -1,7 +1,8 @@
 # Handoff: picking up on aorus
 
 Notes for the first sessions on the bare-metal install. Written on 2026-12-19 in WSL on the same PC, before
-the install. This file is temporary: once everything in it is done or moved elsewhere, delete it.
+the install, and updated the same day from `aorus` after the first boot. This file is temporary: once
+everything in it is done or moved elsewhere, delete it.
 
 Installing is in [DEPLOY.md](DEPLOY.md); this file holds what is not part of the install.
 
@@ -9,7 +10,8 @@ Installing is in [DEPLOY.md](DEPLOY.md); this file holds what is not part of the
 
 `desktop-host` holds the whole `aorus` host and is not merged into `main`. `aorus` is installed from this
 branch and `/etc/nixos` points at this checkout, so stay on it until it is merged. `nix flake check` passes.
-Nothing on it has run on the real machine before the install.
+`aorus` boots from it: systemd-boot is registered with the firmware, no unit fails, the NVIDIA driver is
+loaded and the power limit reads 150 W. `gh` is logged in.
 
 ## How the install went
 
@@ -18,23 +20,20 @@ Route A, steps 1 to 8, on 2026-12-19. What differs from a plain run of DEPLOY.md
 - The install ran twice. The first password secret did not hold a hash, so it was replaced (`47c63c8`) and
   step 7 repeated. The boot menu lists two generations: 2 is the default and the right one, nobody can log
   in on 1. It disappears with the first garbage collection that removes old generations.
-- The worktree `nix-main-stack` was left out of step 6. The repo on `aorus` still lists it.
+- The worktree `nix-main-stack` was left out of step 6. Its entry in the repo on `aorus` has been pruned.
 - The `gh` login and the Claude Code state were copied, with the commands DEPLOY.md had then. They left the
   bare path `/home/nixos` in `~/.claude.json` and `~/.claude/history.jsonl`, so the prompt history of
   sessions started in the old home directory does not show up. To correct it on `aorus`:
   `sed -i 's|/home/nixos|/home/ricoschouten|g' ~/.claude.json ~/.claude/history.jsonl`
-- The copy on `aorus` was made before the last corrections to DEPLOY.md, the README and this file.
-  `git pull` brings them in once they are pushed.
 
-## First things on aorus
+## Still to do from the first boot
 
-1. Finish [After the first boot](DEPLOY.md#after-the-first-boot): the switch with `--install-bootloader`,
-   the LUKS header backup, the GPU checks and the hardware report.
-2. `gh auth status`. If the login did not come along, `gh auth login`; `git push` uses it.
-3. `git worktree prune`, then `git worktree list` shows one line. Skip the `git worktree repair` in
-   DEPLOY.md.
-4. `git status` and `git branch -vv`: push or pull until `desktop-host` and `origin` agree.
-5. There is no desktop yet: `aorus` boots to a text console. Choosing one is the first open decision.
+These need `sudo`; the commands are in [After the first boot](DEPLOY.md#after-the-first-boot):
+
+1. Back up the LUKS header off the disk.
+2. Generate the hardware report, then use it (see the to-do list).
+
+There is no desktop yet: `aorus` boots to a text console. The choice is niri; setting it up is next.
 
 ## Reading the old disks
 
@@ -74,7 +73,7 @@ sudo umount /mnt/windows
 All branches were pushed on 2026-12-19, before the install: `desktop-host`, `open-iov`, `machien-stack`,
 `pack-test`, `visual-mods` and `effortless-structure` (the last two are part of `pack-test`). `main`,
 `ladybird` and `mail` were already the same as on `origin`. `main-stack` is a local name for the commit
-`main` is on. Commits made on `desktop-host` since then may still be local; `git branch -vv` shows it.
+`main` is on.
 
 Not committed anywhere:
 
@@ -105,15 +104,14 @@ Not copied by the install. All of it can be reached as described under "Reading 
 
 Each is a choice to make, not something to assume:
 
-- Desktop or compositor. LACT (GPU tuning by hand) and the VRAM fix for niri depend on it.
+- Desktop: niri is chosen, not set up. Still to choose with it: a bar, a launcher, a lock screen and how
+  to log in; also LACT (GPU tuning by hand) and the VRAM fix for niri on NVIDIA.
 - Kernel: zen now; CachyOS was the alternative.
 - A sched-ext scheduler (`services.scx-loader`).
 - nix-gaming.
 - nixos-hardware; the host currently lists its own hardware settings.
 - Secure Boot. It is off. Turning it on means lanzaboote, or limine.
 - A Windows entry in the systemd-boot menu. For now Windows starts from the firmware's boot menu.
-- `CLAUDE.md`: rules 14 and 16 name only `wsl` and `mba`; the branch list lacks `desktop-host`, `open-iov`
-  and the pack branches, and still points at the removed `HANDOFF.md` of `machien-stack`.
 
 ## To do after the install
 
@@ -132,9 +130,6 @@ Each is a choice to make, not something to assume:
 - Route C in DEPLOY.md (nixos-anywhere) is not ready: it needs a `passwordFile` for LUKS in the disko
   layout. Deploying to a running `aorus` from another host needs sshd, an authorised key and the SSH host
   keys in `/persist`.
-- `.vscode/settings.json` loads the flake from `/home/nixos/repos/ricoschouten/nix` and takes its options
-  from `wsl`. That path does not exist on `aorus`, so nixd in VS Code gets nothing there until it is
-  changed. Neovim already follows the current host, and `aorus` has no VS Code yet.
 - `open-iov`: the `vgpu_rs` kernel module refuses cards older than Turing, such as the GTX 1050 Ti (the
   NixOS module does not check this), so it is not wired into any host. Look at it again now that `aorus` runs on bare metal. Still open there: `vgpu-rs-ctl` looks for
   firmware in `/lib/firmware`, which NixOS does not have.
