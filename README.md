@@ -20,6 +20,7 @@ System and home configuration for my machines, as one flake built with
 | `modules/packages.nix` | Overlay that adds every package in `packages/` to `pkgs` and to the flake's `packages` |
 | `packages/<name>/` | A package: `package.nix` plus everything it owns (scripts, data) |
 | `secrets/` | agenix secrets, encrypted, with their rules in `agenix-rules.nix` |
+| `DEPLOY.md` | How to install `aorus`: from WSL on the PC, from the installer USB, or with nixos-anywhere |
 | `.vscode/` | VS Code settings: nix-ide with nixd, which gets the options of every host from the flake |
 | `.github/workflows/` | Releases the hantverk `.mrpack` from `hantverk-v*` tags |
 
@@ -44,6 +45,7 @@ there. On `aorus` the rule puts the link back at every boot, because `/` starts 
 `aorus` has NixOS on its second NVMe drive, laid out by [disko](https://github.com/nix-community/disko):
 a 2 GiB ESP at `/boot` and a LUKS2 container, opened with a passphrase at boot, holding one btrfs
 filesystem. Windows stays on the first drive and is started from the firmware's boot menu. Swap is zram only.
+Installing it is described in [DEPLOY.md](DEPLOY.md).
 
 | Subvolume | Mounted at | Kept across boots |
 | --- | --- | --- |
