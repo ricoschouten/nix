@@ -124,15 +124,18 @@ vim.lsp.config("*", { capabilities = MiniCompletion.get_lsp_capabilities() })
 vim.lsp.config("lua_ls", {
   settings = { Lua = { runtime = { version = "LuaJIT" }, diagnostics = { globals = { "vim" } } } },
 })
+local nixos_options = '(builtins.getFlake "'
+  .. vim.env.HOME
+  .. '/repos/ricoschouten/nix").nixosConfigurations.'
+  .. vim.uv.os_gethostname()
+  .. ".options"
 vim.lsp.config("nixd", {
   settings = {
     nixd = {
       formatting = { command = { "nixfmt" } },
       options = {
-        nixos = { expr = '(builtins.getFlake "/home/nixos/repos/ricoschouten/nix").nixosConfigurations.wsl.options' },
-        home_manager = {
-          expr = '(builtins.getFlake "/home/nixos/repos/ricoschouten/nix").nixosConfigurations.wsl.options.home-manager.users.type.getSubOptions []',
-        },
+        nixos = { expr = nixos_options },
+        home_manager = { expr = nixos_options .. ".home-manager.users.type.getSubOptions []" },
       },
     },
   },
