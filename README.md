@@ -47,6 +47,10 @@ a 2 GiB ESP at `/boot` and a LUKS2 container, opened with a passphrase at boot, 
 filesystem. Windows stays on the first drive and is started from the firmware's boot menu. Swap is zram only.
 Installing it is described in [DEPLOY.md](DEPLOY.md).
 
+The Windows drive can be read from `aorus` with the kernel's `ntfs3` driver
+(`sudo mount -t ntfs3 -o ro /dev/disk/by-id/nvme-eui.002538bb015097c6-part3 <dir>`). `qemu-nbd` is installed
+to open the WSL disk image (`ext4.vhdx`) that is on it.
+
 | Subvolume | Mounted at | Kept across boots |
 | --- | --- | --- |
 | `root` | `/` | No. At every boot the initrd moves it to `old_roots/<timestamp>` and creates an empty one; old roots are deleted after 30 days. |

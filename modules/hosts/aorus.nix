@@ -4,7 +4,7 @@ let
 in
 {
   flake.modules.nixos.aorus =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       btrfsOptions = [
         "compress=zstd"
@@ -117,6 +117,8 @@ in
       };
 
       systemd.tmpfiles.rules = [ "L+ /etc/nixos - - - - /home/ricoschouten/repos/ricoschouten/nix" ];
+
+      environment.systemPackages = [ pkgs.qemu-utils ];
 
       home-manager.users.ricoschouten.imports = [
         modules.homeManager.base
