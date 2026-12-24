@@ -13,6 +13,7 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Sodium | client | Rendering engine rewrite |
 | ImmediatelyFast | client | Faster immediate-mode rendering (HUD, text, entities) |
 | Entity Culling | client | Skips rendering hidden entities and block entities |
+| Optimized Block Entities | client | Draws idle chests, signs, beds and other block entities with the terrain |
 | More Culling | client | Extra block and face culling |
 | Dynamic FPS | client | Lowers FPS when the game is unfocused or idle |
 | Punchy! Moves | client | Third-person animations, emotes and an adjustable third-person camera |
@@ -34,6 +35,7 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Animatica Refabricated, CIT Resewn Continuation, OptiGUI, Polytone, Skyboxify | client | Animated textures, custom item textures, container screens, colours and skies from resource packs |
 | Armor Trim Item Fix | client | Trimmed armour shows its trim on the item icon |
 | BetterGrassify | client | Grass sides take the top texture |
+| Optimized Bushy Leaves | client (resource pack) | Fuller, bushier leaves on the outside of trees; More Culling skips the rest |
 | Dense Flowers | client | Flower fields look denser |
 | Better Animations Collection | client | Subtle mob animations |
 | Countered's Smooth Steps | client | Smooths the camera on stairs and slabs |
@@ -49,12 +51,14 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Tightfire | client | Fire sits flush against slabs and fences |
 | A Good Place | client | A short animation when placing blocks |
 | EaseGUI, Smooth Swapping, Smooth Scrolling, Chat Animation, Immersive Hotbar | client | Animated screens, inventory moves, scrolling, chat and hotbar |
+| Spatial GUI | client | Inventories and containers open as a 3D panel in the world |
+| Immersive Interfaces | client (resource pack) | Hand-drawn inventory and container screens |
 | Fancy Toasts | client | Reworked advancement pop-ups |
 | Item Highlighter | client | Marks newly picked-up items |
 | Chat Heads | client | Player faces next to chat messages |
 | Controlify | client | Controller support: every screen works with a gamepad, with vibration, gyro and an on-screen keyboard |
 | Splitscreen Support | client | F11 cycles the window through half- and quarter-screen positions, for running one instance per player side by side |
-| Mod Menu, Sodium Extra, Reese's Sodium Options | client | Settings screens for all of the above |
+| Mod Menu, Sodium Extra, Xander's Sodium Options | client | Settings screens for all of the above, with the video settings in vanilla style |
 | YACL, MidnightLib, Architectury, Puzzles Lib, Forge Config API Port, Fabric Language Kotlin, FrozenLib, BaguetteLib, Iceberg, Text Placeholder API | client | Libraries for the client mods |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |
 | Lithium | both | Game logic, AI, and tick optimizations |
@@ -75,6 +79,11 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 Bedrock players connect to the server's address on **UDP port 19132**. Open or forward that port next to TCP 25565.
 Geyser's config is managed in `config/Geyser-Fabric/config.yml` (`auth-type: floodgate`).
 Floodgate's `key.pem` is generated per server in `~/.local/share/minecraft-server/config/floodgate/`. Never commit it.
+
+Resource packs are installed but not switched on: enable Fluid & Foolish, Optimized Bushy Leaves and Immersive
+Interfaces under Options → Resource Packs. An update that renames a pack's file switches it off again.
+
+YACL is pinned to 3.9.7, because Xander's Sodium Options 3.6.0 can't open the video settings with 3.9.12.
 
 Not yet included: ModernFix (no 26.3 release yet), and Chunks Fade In (3.0.30 breaks the terrain shader of Distant
 Horizons 3.5.0).

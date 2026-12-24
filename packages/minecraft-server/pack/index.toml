@@ -285,6 +285,11 @@ hash = "b02c935ed3d808fb6bc3a89acb8ebe261ed175b86b2542d88d8b2c19240fc2f8"
 metafile = true
 
 [[files]]
+file = "mods/obe.pw.toml"
+hash = "86a32dcd88db90c978289c008d384af2ce7e126c85c0ab719875613cbea7884f"
+metafile = true
+
+[[files]]
 file = "mods/optigui.pw.toml"
 hash = "a7c815040736089a7d5edd57ced0b26ab9e4c67f82f44f25cb775e648612a113"
 metafile = true
@@ -337,11 +342,6 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "35c3ff75bb251b754dc2510f88bc44d3f16b40327cc043f8d519d6d2d11cd586"
-metafile = true
-
-[[files]]
-file = "mods/reeses-sodium-options.pw.toml"
-hash = "1c160383081575a11e08d6cfc5594ab9c73ce5616044bc9de980d6cad28184f4"
 metafile = true
 
 [[files]]
@@ -400,6 +400,11 @@ hash = "2c215241bffdedfaddc0ec02dd70be02010d5663b1a240e0dfb58fb1a5e1a0a5"
 metafile = true
 
 [[files]]
+file = "mods/spatial-gui.pw.toml"
+hash = "a2ab2d140b2a1287c1f3ab01c741e7b1919bf571988bcfb7bd3706cbb7bbc37e"
+metafile = true
+
+[[files]]
 file = "mods/tightfire.pw.toml"
 hash = "acdd6b353406f82a2e2e75b3fdef15553f47196a8acf4181fcb246af0feda4ce"
 metafile = true
@@ -435,13 +440,28 @@ hash = "7a5c3bfa2b6572c8e2d859e77798fdad5c69bdc027e4040d4f98f53e812875a5"
 metafile = true
 
 [[files]]
+file = "mods/xso.pw.toml"
+hash = "e8b0d6f80e008864df8525a2f416300b589d20f601aa32e01b4fc1387f38dbee"
+metafile = true
+
+[[files]]
 file = "mods/yacl.pw.toml"
-hash = "6b04a1894eb2c5d70f5c1541a74e04ea3016a2cf9038a2ef3b78b6891f2c73ea"
+hash = "dbb0398ff890b7af7fa89acb5c1e957bd1e719f1ec91026fc0f09223ad504368"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fancyfast-bushy-leaves.pw.toml"
+hash = "43e7de3e990d7e2df892c92c100335c4b0a279ba2e397e6e0ec87474073c8c02"
 metafile = true
 
 [[files]]
 file = "resourcepacks/fluid-foolish.pw.toml"
 hash = "9093dbb2be3b6a5de591722f4837d2f114a7d206e5d607e7cdb1e22ac305ef92"
+metafile = true
+
+[[files]]
+file = "resourcepacks/shrimps-immersive-interfaces.pw.toml"
+hash = "094528e6af845bfe94a91c72326d5daefe9b5fed67bee93ca9e6d1ac607caaf3"
 metafile = true
 
 [[files]]
