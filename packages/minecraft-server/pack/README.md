@@ -48,7 +48,6 @@ Performance first, then visuals that only the Java client sees. Every mod is pin
 | Enchanted Fishing Line, LeadPhysics | client | Fishing lines and leads bend and swing |
 | Tightfire | client | Fire sits flush against slabs and fences |
 | A Good Place | client | A short animation when placing blocks |
-| Chunks fade in | client | New chunks fade in |
 | EaseGUI, Smooth Swapping, Smooth Scrolling, Chat Animation, Immersive Hotbar | client | Animated screens, inventory moves, scrolling, chat and hotbar |
 | Fancy Toasts | client | Reworked advancement pop-ups |
 | Item Highlighter | client | Marks newly picked-up items |
@@ -77,7 +76,8 @@ Bedrock players connect to the server's address on **UDP port 19132**. Open or f
 Geyser's config is managed in `config/Geyser-Fabric/config.yml` (`auth-type: floodgate`).
 Floodgate's `key.pem` is generated per server in `~/.local/share/minecraft-server/config/floodgate/`. Never commit it.
 
-Not yet included: ModernFix (no 26.3 release yet).
+Not yet included: ModernFix (no 26.3 release yet), and Chunks Fade In (3.0.30 breaks the terrain shader of Distant
+Horizons 3.5.0).
 
 ## Install (players)
 
