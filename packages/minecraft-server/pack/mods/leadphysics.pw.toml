@@ -1,0 +1,13 @@
+name = "LeadPhysics"
+filename = "leadphysics-26.3-1.2.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Bm1xIawU/versions/JxvQLtTQ/leadphysics-26.3-1.2.0.jar"
+hash-format = "sha512"
+hash = "1ada3f8f24ca65efcae52704413304c4437b4f1bf6eccf907ffbb06cc70a959c2240c8cb653ed5d43667eb21da9399caa92d444afbef9fdd175c3f6623f566b2"
+
+[update]
+[update.modrinth]
+mod-id = "Bm1xIawU"
+version = "JxvQLtTQ"

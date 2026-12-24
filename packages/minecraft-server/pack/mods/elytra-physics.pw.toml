@@ -1,0 +1,13 @@
+name = "Elytra Physics"
+filename = "elytra_physics-fabric-2.6.3_mc26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/jfvCMH0K/versions/gWeGx7Ew/elytra_physics-fabric-2.6.3_mc26.3.jar"
+hash-format = "sha512"
+hash = "13e3e0807ea8607495f75efa58d00fbe5a0c2910bcf1db1f757e02eeef823670285b77402591bea94211ced228b928d235edc3e9d2b45f86487edbdb4389cc93"
+
+[update]
+[update.modrinth]
+mod-id = "jfvCMH0K"
+version = "gWeGx7Ew"

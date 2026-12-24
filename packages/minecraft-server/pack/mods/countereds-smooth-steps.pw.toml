@@ -1,0 +1,13 @@
+name = "Countered's Smooth Steps"
+filename = "smooth_steps-fabric-1.3.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5VSZqDK0/versions/MDjVZIPR/smooth_steps-fabric-1.3.0.jar"
+hash-format = "sha512"
+hash = "ea93aa380d226d23a8f4a75dfcc70aeb21fb27a18cb7cf9b129cf35f18216f42fb7cad415e9fd2f7d4aa3086813874a8bc7651eb80fea57f9253cb881b51f5b4"
+
+[update]
+[update.modrinth]
+mod-id = "5VSZqDK0"
+version = "MDjVZIPR"

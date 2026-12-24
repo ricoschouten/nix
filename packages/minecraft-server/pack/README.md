@@ -5,15 +5,61 @@ Every mod is pinned by URL and hash, so a given commit always produces the same 
 
 ## Mods
 
-Performance first. Every mod is pinned in `mods/`.
+Performance first, then visuals that only the Java client sees. Every mod is pinned in `mods/`, resource packs in
+`resourcepacks/` and shader packs in `shaderpacks/`.
 
 | Mod | Side | Purpose |
 |---|---|---|
 | Sodium | client | Rendering engine rewrite |
 | ImmediatelyFast | client | Faster immediate-mode rendering (HUD, text, entities) |
 | Entity Culling | client | Skips rendering hidden entities and block entities |
+| Optimized Block Entities | client | Draws idle chests, signs, beds and other block entities with the terrain |
 | More Culling | client | Extra block and face culling |
 | Dynamic FPS | client | Lowers FPS when the game is unfocused or idle |
+| Punchy! Moves | client | Third-person animations, emotes and an adjustable third-person camera |
+| Fluid & Foolish | client (resource pack) | The animations Punchy! Moves plays; enable it under Options → Resource Packs |
+| Punchy! | client | First-person animations and visible hands with held items |
+| 3D Skin Layers | client | Renders the outer skin layer in 3D |
+| Wavey Capes | client | Capes move like cloth |
+| Elytra Physics | client | A worn elytra sways like a cape |
+| Wakes | client | Splashes and wakes when moving through water |
+| Soft Imprints | client | Trails left in snow and other soft blocks |
+| FootprintParticle | client | Mobs and players leave footprints |
+| Fancy World Animations | client | Smooth doors, trapdoors, levers and buttons, and swinging lanterns |
+| Iris | client | Shader loader; does nothing until you pick a shader pack |
+| Super Duper Vanilla, Potato Shaders, Vanilla Plus Shader | client (shader packs) | Shaders to try; pick one under Options → Video Settings → Shader Packs |
+| LambDynamicLights | client | Held torches and glowing items light the surroundings |
+| Sodium Shadowy Path Blocks | client | Vanilla smooth lighting on paths and other non-full blocks |
+| Continuity, Fusion | client | Connected textures, in the OptiFine and Fusion formats |
+| Entity Texture Features, Entity Model Features | client | Emissive, random and custom mob textures and models from resource packs |
+| Animatica Refabricated, CIT Resewn Continuation, OptiGUI, Polytone, Skyboxify | client | Animated textures, custom item textures, container screens, colours and skies from resource packs |
+| Armor Trim Item Fix | client | Trimmed armour shows its trim on the item icon |
+| BetterGrassify | client | Grass sides take the top texture |
+| Optimized Bushy Leaves | client (resource pack) | Fuller, bushier leaves on the outside of trees; More Culling skips the rest |
+| Dense Flowers | client | Flower fields look denser |
+| Better Animations Collection | client | Subtle mob animations |
+| Countered's Smooth Steps | client | Smooths the camera on stairs and slabs |
+| Arrow In The Knee | client | Stuck arrows show on every mob |
+| Elytra Contrails | client | Wingtip trails when gliding |
+| Particle Rain | client | Rain, snow and sandstorms as particles |
+| Better Clouds, Smooth Skies | client | Volumetric clouds; smooth sky colours at long render distances |
+| Particular Reforged | client | Ambient effects: fireflies, waterfall spray, falling leaves, cold breath, cave dust |
+| Visuality, Particle Effects, Particle Tweaks | client | Extra hit and environment particles, a particle per status effect, particles that fade in and out |
+| Ripple, Windy, Better Smoke | client | Particles react to movement; wind gusts; reworked campfire smoke |
+| Explosive Enhancement | client | Better-looking explosions |
+| Enchanted Fishing Line, LeadPhysics | client | Fishing lines and leads bend and swing |
+| Tightfire | client | Fire sits flush against slabs and fences |
+| A Good Place | client | A short animation when placing blocks |
+| EaseGUI, Smooth Swapping, Smooth Scrolling, Chat Animation, Immersive Hotbar | client | Animated screens, inventory moves, scrolling, chat and hotbar |
+| Spatial GUI | client | Inventories and containers open as a 3D panel in the world |
+| Immersive Interfaces | client (resource pack) | Hand-drawn inventory and container screens |
+| Fancy Toasts | client | Reworked advancement pop-ups |
+| Item Highlighter | client | Marks newly picked-up items |
+| Chat Heads | client | Player faces next to chat messages |
+| Controlify | client | Controller support: every screen works with a gamepad, with vibration, gyro and an on-screen keyboard |
+| Splitscreen Support | client | F11 cycles the window through half- and quarter-screen positions, for running one instance per player side by side |
+| Mod Menu, Sodium Extra, Xander's Sodium Options | client | Settings screens for all of the above, with the video settings in vanilla style |
+| YACL, MidnightLib, Architectury, Puzzles Lib, Forge Config API Port, Fabric Language Kotlin, FrozenLib, BaguetteLib, Iceberg, Text Placeholder API | client | Libraries for the client mods |
 | Distant Horizons | both | Far render distance via LODs; the server can pre-generate and send LODs to players |
 | Lithium | both | Game logic, AI, and tick optimizations |
 | C2ME | both | Parallel chunk generation, loading, and saving |
@@ -22,6 +68,7 @@ Performance first. Every mod is pinned in `mods/`.
 | Krypton | both | Network stack optimizations |
 | Geyser | server | Lets Bedrock Edition clients join (UDP port 19132) |
 | Floodgate | server | Bedrock players join with their Xbox account, no Java account needed |
+| Effortless Structure | both | Build modes (lines, walls, circles, spheres), mirror and repeat patterns, and a clipboard, for Java players with the pack; adds no items or blocks, so Bedrock players see nothing different |
 | WorldEdit | both | In-game map editor (`//wand`, `//set`, `//copy`…); ops only; Bedrock-safe (no custom items) |
 | Universal Graves | server | Items go into a grave where you die instead of scattering; vanilla blocks and holograms, Bedrock-safe |
 | Polymer | server | Library for Universal Graves |
@@ -33,7 +80,13 @@ Bedrock players connect to the server's address on **UDP port 19132**. Open or f
 Geyser's config is managed in `config/Geyser-Fabric/config.yml` (`auth-type: floodgate`).
 Floodgate's `key.pem` is generated per server in `~/.local/share/minecraft-server/config/floodgate/`. Never commit it.
 
-Not yet included: ModernFix (no 26.3 release yet).
+Resource packs are installed but not switched on: enable Fluid & Foolish, Optimized Bushy Leaves and Immersive
+Interfaces under Options → Resource Packs. An update that renames a pack's file switches it off again.
+
+YACL is pinned to 3.9.7, because Xander's Sodium Options 3.6.0 can't open the video settings with 3.9.12.
+
+Not yet included: ModernFix (no 26.3 release yet), and Chunks Fade In (3.0.30 breaks the terrain shader of Distant
+Horizons 3.5.0).
 
 ## Install (players)
 

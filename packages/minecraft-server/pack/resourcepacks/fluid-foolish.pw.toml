@@ -1,0 +1,13 @@
+name = "Fluid & Foolish"
+filename = "Fluid & Foolish 1.0.2.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/fQdwNxte/versions/I5GDSl0i/Fluid%20%26%20Foolish%201.0.2.zip"
+hash-format = "sha512"
+hash = "863ea7ddb8e6d7d7ec5ae0c2beb14a35df217790c58b9324f1d650a38ca48abae267f58f9e08289715a324a0e0f55097c3c748a03ee0c30626a884e2750e7789"
+
+[update]
+[update.modrinth]
+mod-id = "fQdwNxte"
+version = "I5GDSl0i"

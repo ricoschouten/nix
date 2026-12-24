@@ -1,0 +1,13 @@
+name = "Effortless Structure"
+filename = "effortless-26.3-4.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EF68hjiy/versions/tsrUG1nR/effortless-26.3-4.2.2.jar"
+hash-format = "sha512"
+hash = "2ee50a9ad26110b957d76f520134192de3e8611d8a95ee01139f9293dc0d97cae751a31afd3e56df5a875acaabef0afe3565a05930be4faf7e00bd7db080ccc5"
+
+[update]
+[update.modrinth]
+mod-id = "EF68hjiy"
+version = "tsrUG1nR"

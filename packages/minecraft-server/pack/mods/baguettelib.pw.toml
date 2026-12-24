@@ -1,0 +1,13 @@
+name = "BaguetteLib"
+filename = "baguettelib-26.3-Fabric-2.0.9.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/OfKzpbRU/versions/JRdDTG3M/baguettelib-26.3-Fabric-2.0.9.jar"
+hash-format = "sha512"
+hash = "0357fb003ad70add7c4d953edf7f803ecb0d49845a922b29a1db8ef245fc3f33b9850846cf77a4febd181fc88ba066245a98f9a13c84a1169c047a71782e2f0a"
+
+[update]
+[update.modrinth]
+mod-id = "OfKzpbRU"
+version = "JRdDTG3M"

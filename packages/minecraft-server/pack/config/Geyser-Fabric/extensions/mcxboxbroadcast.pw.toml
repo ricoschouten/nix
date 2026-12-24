@@ -3,6 +3,6 @@ filename = "MCXboxBroadcastExtension.jar"
 side = "server"
 
 [download]
-url = "https://github.com/MCXboxBroadcast/Broadcaster/releases/download/165/MCXboxBroadcastExtension.jar"
+url = "https://github.com/MCXboxBroadcast/Broadcaster/releases/download/167/MCXboxBroadcastExtension.jar"
 hash-format = "sha256"
-hash = "f8e55766c525221f6c412a58c085ff9842df22dc73acad8ed51486e976abb788"
+hash = "cc094853495484e00e5d4f8836dfc079193d85692c4ca5ed11c177ec6418ea5b"
